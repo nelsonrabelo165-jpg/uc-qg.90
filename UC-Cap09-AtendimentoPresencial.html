@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cap. 09 — Atendimento Presencial Consultivo | UC QG.90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laranja: #F28C0F;
+    --laranja-claro: #FFAB40;
+    --fundo: #0E0E0E;
+    --fundo2: #161616;
+    --fundo3: #1E1E1E;
+    --borda: #2A2A2A;
+    --borda2: #3A3A3A;
+    --texto: #E8E4DC;
+    --texto2: #9A9488;
+    --texto3: #605C55;
+    --verde: #3DBA7A;
+    --vermelho: #E05252;
+    --azul: #4A9EE0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .uc-header {
+    background: var(--fundo2);
+    border-bottom: 1px solid var(--borda);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .uc-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .uc-logo-badge {
+    width: 32px; height: 32px;
+    background: var(--laranja);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: #000;
+    letter-spacing: 0.5px;
+  }
+
+  .uc-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--texto);
+  }
+
+  .uc-logo-text span { color: var(--laranja); }
+
+  .uc-nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  .uc-nav a {
+    color: var(--texto2);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    transition: all .15s;
+  }
+
+  .uc-nav a:hover { background: var(--fundo3); color: var(--texto); }
+  .uc-nav a.active { background: rgba(242,140,15,.12); color: var(--laranja); }
+
+  .uc-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--texto2);
+  }
+
+  .badge-trilha {
+    background: rgba(242,140,15,.12);
+    border: 1px solid rgba(242,140,15,.25);
+    color: var(--laranja);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--fundo2);
+    border-right: 1px solid var(--borda);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--texto3);
+    padding: 0 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: var(--texto2);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    cursor: pointer;
+  }
+
+  .sidebar-link:hover { background: var(--fundo3); color: var(--texto); }
+  .sidebar-link.active { background: rgba(242,140,15,.1); color: var(--laranja); }
+
+  .sidebar-link .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--borda2);
+    flex-shrink: 0;
+  }
+
+  .sidebar-link.active .dot { background: var(--laranja); }
+
+  .sidebar-progress {
+    margin: 1rem 1rem 0;
+    padding: 0.875rem 1rem;
+    background: var(--fundo3);
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+  }
+
+  .sidebar-progress-label {
+    font-size: 11px;
+    color: var(--texto2);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--borda);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--laranja);
+    border-radius: 2px;
+    width: 0%;
+    transition: width .4s ease;
+  }
+
+  .progress-text {
+    font-size: 11px;
+    color: var(--laranja);
+    margin-top: 5px;
+    font-weight: 600;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 2.5rem 3rem 4rem;
+    max-width: 860px;
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    font-size: 12px;
+    color: var(--texto3);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumb span { color: var(--texto2); }
+  .breadcrumb .sep { color: var(--texto3); }
+
+  /* ── HERO DA AULA ── */
+  .aula-hero {
+    background: var(--fundo2);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aula-hero::before {
+    content: '09';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 120px;
+    color: rgba(242,140,15,.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .aula-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 0.75rem;
+  }
+
+  .aula-titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .aula-subtitulo {
+    font-size: 14px;
+    color: var(--texto2);
+    margin-bottom: 1.25rem;
+  }
+
+  .aula-meta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .aula-meta-item {
+    font-size: 12px;
+    color: var(--texto3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .aula-meta-item strong { color: var(--texto2); }
+
+  .etapas-pill-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borda);
+  }
+
+  .etapa-pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--borda2);
+    color: var(--texto2);
+    background: var(--fundo3);
+  }
+
+  .etapa-pill.destaque {
+    background: rgba(242,140,15,.12);
+    border-color: rgba(242,140,15,.3);
+    color: var(--laranja);
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 2rem;
+  }
+
+  .tab-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto2);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--texto); }
+
+  .tab-btn.active {
+    color: var(--laranja);
+    border-bottom-color: var(--laranja);
+  }
+
+  .tab-icon {
+    width: 16px; height: 16px;
+    opacity: .7;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── SEÇÕES DE CONTEÚDO ── */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .prose {
+    color: var(--texto);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+
+  .prose p { margin-bottom: 0.875rem; }
+
+  /* ── CARDS DE CONCEITO ── */
+  .conceitos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+
+  .conceito-card {
+    background: var(--fundo2);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color .15s;
+  }
+
+  .conceito-card:hover { border-color: var(--borda2); }
+
+  .conceito-card.destaque {
+    border-color: rgba(242,140,15,.25);
+    background: rgba(242,140,15,.04);
+  }
+
+  .conceito-numero {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--laranja);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .conceito-nome {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .conceito-desc {
+    font-size: 13px;
+    color: var(--texto2);
+    line-height: 1.55;
+  }
+
+  /* ── JORNADA VISUAL ── */
+  .jornada {
+    display: flex;
+    gap: 0;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+  }
+
+  .jornada-step {
+    flex: 1;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    background: var(--fundo2);
+    border-right: 1px solid var(--borda);
+    position: relative;
+  }
+
+  .jornada-step:last-child { border-right: none; }
+
+  .jornada-step.ativo { background: rgba(242,140,15,.06); }
+
+  .jornada-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--laranja);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .jornada-nome {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(242,140,15,.07);
+    border-left: 3px solid var(--laranja);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    font-size: 14px;
+    color: var(--texto);
+    line-height: 1.6;
+  }
+
+  .callout strong { color: var(--laranja); }
+
+  .callout-erro {
+    background: rgba(224,82,82,.07);
+    border-left-color: var(--vermelho);
+  }
+
+  .callout-erro strong { color: var(--vermelho); }
+
+  /* ── SCRIPT / TOOL ── */
+  .script-box {
+    background: var(--fundo3);
+    border: 1px solid var(--borda2);
+    border-radius: 10px;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+
+  .script-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--borda);
+    background: var(--fundo2);
+  }
+
+  .script-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--laranja);
+  }
+
+  .script-copy-btn {
+    font-size: 11px;
+    color: var(--texto3);
+    background: none;
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  .script-copy-btn:hover { border-color: var(--borda2); color: var(--texto2); }
+
+  .script-body {
+    padding: 1.25rem;
+    font-size: 14px;
+    color: var(--texto);
+    line-height: 1.7;
+  }
+
+  .script-placeholder {
+    color: var(--laranja-claro);
+    font-style: italic;
+  }
+
+  /* ── PERGUNTAS ÂNCORA ── */
+  .perguntas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 1rem 0;
+  }
+
+  .pergunta-card {
+    background: var(--fundo3);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: border-color .15s;
+  }
+
+  .pergunta-card:hover { border-color: rgba(242,140,15,.3); }
+
+  .pergunta-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--laranja);
+    line-height: 1;
+    min-width: 20px;
+  }
+
+  .pergunta-texto {
+    font-size: 13px;
+    color: var(--texto);
+    line-height: 1.5;
+  }
+
+  /* ── PERFIL COMPARATIVO ── */
+  .perfil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--borda);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+
+  .perfil-col {
+    background: var(--fundo2);
+    padding: 1.25rem;
+  }
+
+  .perfil-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .perfil-item {
+    font-size: 13px;
+    color: var(--texto2);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .perfil-item:last-child { border-bottom: none; }
+  .perfil-item::before { content: '◆'; font-size: 8px; color: var(--texto3); margin-top: 4px; flex-shrink: 0; }
+
+  /* ── OBJEÇÕES ── */
+  .objecao-accordion {
+    margin: 0.5rem 0;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .objecao-header {
+    padding: 0.875rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    background: var(--fundo2);
+    transition: background .15s;
+    user-select: none;
+  }
+
+  .objecao-header:hover { background: var(--fundo3); }
+
+  .objecao-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--texto);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .objecao-tag {
+    font-size: 11px;
+    background: rgba(242,140,15,.12);
+    border: 1px solid rgba(242,140,15,.2);
+    color: var(--laranja);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  .objecao-arrow {
+    color: var(--texto3);
+    transition: transform .2s;
+    font-size: 18px;
+  }
+
+  .objecao-accordion.open .objecao-arrow { transform: rotate(180deg); }
+
+  .objecao-body {
+    display: none;
+    padding: 1rem 1.25rem;
+    background: var(--fundo3);
+    border-top: 1px solid var(--borda);
+  }
+
+  .objecao-accordion.open .objecao-body { display: block; }
+
+  .aqúi-steps {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .aqúi-step {
+    flex: 1;
+    text-align: center;
+    padding: 8px 6px;
+    background: var(--fundo2);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--laranja);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  /* ── CARTÃO DE REVISÃO ── */
+  .revisao-card {
+    background: linear-gradient(135deg, #1A1400 0%, #1E1800 100%);
+    border: 1px solid rgba(242,140,15,.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .revisao-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 1rem;
+  }
+
+  .revisao-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(242,140,15,.1);
+    font-size: 13px;
+    color: var(--texto);
+  }
+
+  .revisao-item:last-child { border-bottom: none; }
+
+  .revisao-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(242,140,15,.12);
+    border: 1px solid rgba(242,140,15,.3);
+    color: var(--laranja);
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ── GUIA DO GESTOR ── */
+  .gestor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1rem 0;
+  }
+
+  .gestor-card {
+    background: var(--fundo2);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .gestor-card-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--laranja);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: .5px;
+    font-size: 11px;
+  }
+
+  .gestor-item {
+    font-size: 13px;
+    color: var(--texto2);
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .gestor-item::before { content: '→'; color: var(--laranja); flex-shrink: 0; }
+
+  /* ── INDICADOR LINK ── */
+  .indicador-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    background: rgba(74,158,224,.1);
+    border: 1px solid rgba(74,158,224,.2);
+    color: var(--azul);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 2px;
+    text-decoration: none;
+    transition: background .15s;
+  }
+
+  .indicador-link:hover { background: rgba(74,158,224,.18); }
+
+  /* ── QUIZ ── */
+  .quiz-wrapper {
+    background: var(--fundo2);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .quiz-top {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .quiz-top-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #fff;
+  }
+
+  .quiz-top-meta {
+    font-size: 12px;
+    color: var(--texto2);
+  }
+
+  .quiz-progress-bar {
+    height: 3px;
+    background: var(--borda);
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--laranja);
+    transition: width .3s ease;
+  }
+
+  .quiz-body {
+    padding: 2rem 1.5rem;
+    min-height: 280px;
+  }
+
+  .quiz-q-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--laranja);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-question {
+    font-size: 17px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.45;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quiz-option {
+    padding: 0.875rem 1.125rem;
+    background: var(--fundo3);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--texto);
+    transition: all .15s;
+    text-align: left;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: rgba(242,140,15,.4);
+    background: rgba(242,140,15,.05);
+  }
+
+  .quiz-option.correct {
+    background: rgba(61,186,122,.08);
+    border-color: rgba(61,186,122,.4);
+    color: var(--verde);
+  }
+
+  .quiz-option.wrong {
+    background: rgba(224,82,82,.08);
+    border-color: rgba(224,82,82,.3);
+    color: var(--vermelho);
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.875rem 1.125rem;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(61,186,122,.08); border: 1px solid rgba(61,186,122,.3); color: var(--verde); }
+  .quiz-feedback.err { background: rgba(224,82,82,.08); border: 1px solid rgba(224,82,82,.3); color: #FF8585; }
+
+  .quiz-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .quiz-score {
+    font-size: 13px;
+    color: var(--texto2);
+  }
+
+  .quiz-score strong { color: var(--texto); }
+
+  .btn-primary {
+    background: var(--laranja);
+    color: #000;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .15s;
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: .3px;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+  .btn-outline {
+    background: none;
+    color: var(--texto2);
+    border: 1px solid var(--borda2);
+    padding: 9px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .btn-outline:hover { border-color: var(--texto3); color: var(--texto); }
+
+  /* ── RESULTADO DO QUIZ ── */
+  .quiz-resultado {
+    text-align: center;
+    padding: 3rem 2rem;
+    display: none;
+  }
+
+  .quiz-resultado.show { display: block; }
+
+  .resultado-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .resultado-score.aprovado { color: var(--verde); }
+  .resultado-score.reprovado { color: var(--vermelho); }
+
+  .resultado-msg {
+    font-size: 16px;
+    color: var(--texto2);
+    margin-bottom: 0.5rem;
+  }
+
+  .resultado-sub {
+    font-size: 13px;
+    color: var(--texto3);
+    margin-bottom: 2rem;
+  }
+
+  /* ── CHECKLIST FINAL ── */
+  .checklist-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+
+  .check-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--fundo3);
+    border: 1px solid var(--borda);
+    color: var(--texto2);
+    cursor: pointer;
+    transition: all .15s;
+    user-select: none;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  .check-pill.checked {
+    background: rgba(61,186,122,.1);
+    border-color: rgba(61,186,122,.3);
+    color: var(--verde);
+  }
+
+  .check-pill .ck { font-size: 10px; }
+
+  /* ── SCROLL ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--borda2); border-radius: 3px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--borda);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 1.5rem 1.25rem 3rem; }
+    .conceitos-grid, .perguntas-grid, .perfil-grid, .gestor-grid { grid-template-columns: 1fr; }
+    .jornada { flex-wrap: wrap; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<script>
+window._ucCapCodigo="com-09";
+const _sb=supabase.createClient("https://xpvedihpejivnkssryhc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwdmVkaWhwZWppdm5rc3NyeWhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MzM2OTEsImV4cCI6MjA5NTMwOTY5MX0.23eRl7PSoak-YGS91N8lBLIRC0MqHRh5Su1r1Zr6CC4");
+(async()=>{
+  const {data:{session}}=await _sb.auth.getSession();
+  if(!session){window.location.href="UC-Auth.html";return;}
+  const {data:u}=await _sb.from("usuarios").select("id,nome,academia_id,perfil").eq("auth_id",session.user.id).single();
+  if(!u){window.location.href="UC-Auth.html";return;}
+  window._ucUser=u;
+  const el=document.getElementById("uc-user-nome");
+  if(el)el.textContent=u.nome;
+  const {data:cap}=await _sb.from("capitulos").select("id").eq("codigo","com-09").single();
+  if(cap){
+    await _sb.from("progresso").upsert({
+      usuario_id:u.id,capitulo_id:cap.id,academia_id:u.academia_id,
+      leitura_iniciada:true,pct_conclusao:10,atualizado_em:new Date().toISOString()
+    },{onConflict:"usuario_id,capitulo_id",ignoreDuplicates:true});
+    window._ucCapId=cap.id;
+  }
+})();
+
+window.ucRegistrarQuiz=async function(acertos,total,respostas){
+  if(!window._ucUser||!window._ucCapId)return;
+  const u=window._ucUser;
+  const nota=Math.round(acertos/total*100);
+  const aprovado=nota>=70;
+  await _sb.from("quiz_respostas").insert({
+    usuario_id:u.id,capitulo_id:window._ucCapId,academia_id:u.academia_id,
+    nota,acertos,total_questoes:total,aprovado,
+    respostas:JSON.stringify(respostas),feito_em:new Date().toISOString()
+  });
+  const {data:prog}=await _sb.from("progresso").select("quiz_melhor_nota,quiz_tentativas,leitura_concluida").eq("usuario_id",u.id).eq("capitulo_id",window._ucCapId).single();
+  const melhor=Math.max(nota,prog?.quiz_melhor_nota||0);
+  const tent=(prog?.quiz_tentativas||0)+1;
+  const pct=aprovado&&prog?.leitura_concluida?100:aprovado?75:prog?.leitura_concluida?50:25;
+  await _sb.from("progresso").upsert({
+    usuario_id:u.id,capitulo_id:window._ucCapId,academia_id:u.academia_id,
+    quiz_tentativas:tent,quiz_melhor_nota:melhor,quiz_aprovado:aprovado,
+    quiz_ultima_em:new Date().toISOString(),pct_conclusao:pct,atualizado_em:new Date().toISOString()
+  },{onConflict:"usuario_id,capitulo_id"});
+  return{nota,aprovado};
+};
+window.ucLogout=async function(){await _sb.auth.signOut();window.location.href="UC-Auth.html";};
+</script>
+
+<!-- HEADER -->
+<header class="uc-header">
+  <div class="uc-logo">
+    <div class="uc-logo-badge">QG</div>
+    <div class="uc-logo-text">Universidade <span>QG.90</span></div>
+  </div>
+  <nav class="uc-nav">
+    <a href="#" class="active">Conteúdo</a>
+    <a href="#" onclick="switchTab('script'); return false;">Script</a>
+    <a href="#" onclick="switchTab('quiz'); return false;">Quiz</a>
+    <a href="#">Trilha</a>
+  </nav>
+  <div class="uc-header-right">
+    <span class="badge-trilha">Alavanca Comercial</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Capítulo 09</div>
+      <a class="sidebar-link active" onclick="scrollTo(0,0)">
+        <span class="dot"></span> Visão geral
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('contexto')">
+        <span class="dot"></span> Contexto
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('jornada')">
+        <span class="dot"></span> A jornada de valor
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('qualificacao')">
+        <span class="dot"></span> Qualificação
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('objecoes')">
+        <span class="dot"></span> Objeções
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Artefatos</div>
+      <a class="sidebar-link" onclick="switchTab('script'); return false;">
+        <span class="dot"></span> Script de atendimento
+      </a>
+      <a class="sidebar-link" onclick="switchTab('quiz'); return false;">
+        <span class="dot"></span> Quiz de validação
+      </a>
+      <a class="sidebar-link" onclick="switchTab('revisao'); return false;">
+        <span class="dot"></span> Cartão de revisão
+      </a>
+      <a class="sidebar-link" onclick="switchTab('gestor'); return false;">
+        <span class="dot"></span> Guia do gestor
+      </a>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">Seu progresso neste módulo</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">0% concluído</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="breadcrumb">
+      Trilha Comercial <span class="sep">›</span>
+      <span>Alavanca Comercial</span> <span class="sep">›</span>
+      Capítulo 09
+    </div>
+
+    <!-- HERO -->
+    <div class="aula-hero">
+      <div class="aula-tag">Capítulo 09 · Alavanca Comercial</div>
+      <div class="aula-titulo">Atendimento<br>Presencial Consultivo</div>
+      <div class="aula-subtitulo">Da chegada à matrícula — não venda acesso, conduza uma decisão de valor.</div>
+      <div class="aula-meta">
+        <div class="aula-meta-item">📅 <strong>05/06/2026</strong></div>
+        <div class="aula-meta-item">⏱ <strong>Duração estimada:</strong> 45 min</div>
+        <div class="aula-meta-item">👤 <strong>Público:</strong> Consultoras · Gestores</div>
+        <div class="aula-meta-item">🎯 <strong>Nível:</strong> Intermediário</div>
+      </div>
+      <div class="etapas-pill-row">
+        <span class="etapa-pill destaque">Chegada</span>
+        <span class="etapa-pill destaque">Qualificação</span>
+        <span class="etapa-pill destaque">Tour</span>
+        <span class="etapa-pill destaque">Validação</span>
+        <span class="etapa-pill destaque">Ancoragem</span>
+        <span class="etapa-pill destaque">Proposta</span>
+        <span class="etapa-pill destaque">Fechamento</span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('conteudo')">📖 Conteúdo</button>
+      <button class="tab-btn" onclick="switchTab('script')">📋 Script</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">✅ Quiz</button>
+      <button class="tab-btn" onclick="switchTab('revisao')">⚡ Revisão Rápida</button>
+      <button class="tab-btn" onclick="switchTab('gestor')">🎯 Guia do Gestor</button>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         TAB 1: CONTEÚDO
+    ══════════════════════════════════════════ -->
+    <div class="tab-pane active" id="tab-conteudo">
+
+      <div id="contexto">
+        <div class="section-label">Contexto</div>
+        <div class="section-title">Por que essa aula existe?</div>
+        <div class="prose">
+          <p>A maioria das academias comete o mesmo erro: recebe o lead na recepção, faz um tour genérico pelas instalações e entrega uma tabela de preço. O resultado é previsível — o cliente compara só pelo valor e a venda esfria.</p>
+          <p>Esta aula destrói essa lógica. O atendimento presencial consultivo não é uma apresentação da academia. É um processo de condução — da chegada até a decisão de matrícula — onde a consultora comanda a percepção de valor em cada etapa antes de qualquer conversa sobre preço.</p>
+        </div>
+
+        <div class="callout callout-erro">
+          <strong>O erro clássico:</strong> mostrar estrutura sem contexto → passar tabela → cliente compara múltiplas opções → venda esfria.
+        </div>
+
+        <div class="callout">
+          <strong>O caminho correto:</strong> acolher e qualificar → conectar estrutura ao objetivo → construir valor → validar diferenciais → ancorar preço → conduzir decisão.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="jornada">
+        <div class="section-label">Método</div>
+        <div class="section-title">A jornada presencial de valor</div>
+        <div class="prose">
+          <p>A consultora conduz a percepção antes da proposta. A mesa não é para "passar preço" — é para organizar a decisão.</p>
+        </div>
+
+        <div class="jornada">
+          <div class="jornada-step ativo"><div class="jornada-num">01</div><div class="jornada-nome">Acolher</div></div>
+          <div class="jornada-step ativo"><div class="jornada-num">02</div><div class="jornada-nome">Boletim</div></div>
+          <div class="jornada-step ativo"><div class="jornada-num">03</div><div class="jornada-nome">Tour</div></div>
+          <div class="jornada-step ativo"><div class="jornada-num">04</div><div class="jornada-nome">Validar</div></div>
+          <div class="jornada-step ativo"><div class="jornada-num">05</div><div class="jornada-nome">Ancorar</div></div>
+          <div class="jornada-step ativo"><div class="jornada-num">06</div><div class="jornada-nome">Proposta</div></div>
+          <div class="jornada-step ativo"><div class="jornada-num">07</div><div class="jornada-nome">Fechar</div></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CONCEITOS-CHAVE -->
+        <div class="section-label">Conceitos-chave</div>
+        <div class="section-title">5 princípios desta aula</div>
+
+        <div class="conceitos-grid">
+          <div class="conceito-card destaque">
+            <div class="conceito-numero">01 · Mentalidade</div>
+            <div class="conceito-nome">Identidade antes de processo</div>
+            <div class="conceito-desc">Mudar resultado exige mudar identidade. Scripts e ferramentas são a caixa de ferramentas — a consultora é quem usa. Quem pula etapas perde consistência.</div>
+          </div>
+          <div class="conceito-card destaque">
+            <div class="conceito-numero">02 · Antifrágil</div>
+            <div class="conceito-nome">Fica mais forte com os impactos</div>
+            <div class="conceito-desc">Frágil quebra. Resiliente volta. Antifrágil aprende. Negativas, vácuos e objeções fazem parte — a postura certa é encarar cada desafio como fortalecimento.</div>
+          </div>
+          <div class="conceito-card">
+            <div class="conceito-numero">03 · Qualificação</div>
+            <div class="conceito-nome">Conversa guiada, não interrogatório</div>
+            <div class="conceito-desc">Qualificar é descobrir prioridade, dor e contexto. O boletim organiza a conversa. As perguntas âncora criam conexão real. A escuta ativa é o diferencial.</div>
+          </div>
+          <div class="conceito-card">
+            <div class="conceito-numero">04 · Tour Estratégico</div>
+            <div class="conceito-nome">Apresentação com intenção</div>
+            <div class="conceito-desc">Não é passeio. É apresentação conectada ao objetivo e dor já mapeados. Cada ambiente é ligado ao que o cliente disse. Prepara a proposta antes de falar em valor.</div>
+          </div>
+          <div class="conceito-card">
+            <div class="conceito-numero">05 · Ancoragem</div>
+            <div class="conceito-nome">Valor percebido antes do preço</div>
+            <div class="conceito-desc">Quando o cliente valida os diferenciais, a referência de valor muda e o preço deixa de ser o centro. O preço precisa chegar como consequência óbvia do valor construído.</div>
+          </div>
+          <div class="conceito-card">
+            <div class="conceito-numero">06 · Objeção</div>
+            <div class="conceito-nome">Diagnóstico, não briga</div>
+            <div class="conceito-desc">Objeção é sintoma — sempre há uma causa real. A consultora acolhe, qualifica a objeção e descobre o obstáculo real antes de oferecer qualquer condição ou desconto.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="qualificacao">
+        <div class="section-label">Qualificação</div>
+        <div class="section-title">Perguntas âncora</div>
+        <div class="prose"><p>A meta é entender prioridade, não preencher papel. Para cada pergunta âncora há uma oportunidade de aprofundar, criar conexão e ativar o modo confiança.</p></div>
+
+        <div class="perguntas-grid">
+          <div class="pergunta-card"><div class="pergunta-num">1</div><div class="pergunta-texto">Hoje você está treinando ou se exercitando?</div></div>
+          <div class="pergunta-card"><div class="pergunta-num">2</div><div class="pergunta-texto">Que tipo de atividade você faz ou já fez?</div></div>
+          <div class="pergunta-card"><div class="pergunta-num">3</div><div class="pergunta-texto">Há quanto tempo mantém ou não mantém rotina?</div></div>
+          <div class="pergunta-card"><div class="pergunta-num">4</div><div class="pergunta-texto">O que você quer conquistar agora?</div></div>
+          <div class="pergunta-card"><div class="pergunta-num">5</div><div class="pergunta-texto">O que costuma atrapalhar sua regularidade?</div></div>
+          <div class="pergunta-card"><div class="pergunta-num">6</div><div class="pergunta-texto">Tem dor, restrição, cirurgia ou cuidado especial?</div></div>
+        </div>
+
+        <div class="callout">
+          <strong>Score de 0 a 5:</strong> use para Disposição · Sono · Nutrição · Saúde · Disciplina · Estresse · Dores. O score transforma percepção em diagnóstico comercial e ajuda a construir o argumento de valor.
+        </div>
+
+        <div class="section-label" style="margin-top:1.5rem">Classificação de perfil</div>
+        <div class="perfil-grid">
+          <div class="perfil-col">
+            <div class="perfil-header">◆ Perfil 95%</div>
+            <div class="perfil-item">Nunca treinou ou está parado há tempo</div>
+            <div class="perfil-item">Já começou e parou várias vezes</div>
+            <div class="perfil-item">Tem insegurança, dor ou restrição</div>
+            <div class="perfil-item">Precisa de acompanhamento</div>
+            <div class="perfil-item">Valoriza direção e método</div>
+          </div>
+          <div class="perfil-col">
+            <div class="perfil-header">◆ Perfil 5%</div>
+            <div class="perfil-item">Já treina há bastante tempo</div>
+            <div class="perfil-item">Sabe treinar sozinho</div>
+            <div class="perfil-item">Busca estrutura e praticidade</div>
+            <div class="perfil-item">Compara preço</div>
+            <div class="perfil-item">Valoriza economia do anual</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="objecoes">
+        <div class="section-label">Objeções</div>
+        <div class="section-title">Como tratar sem dar desconto automático</div>
+        <div class="prose"><p>Objeção é diagnóstico. A consultora acolhe, qualifica e retoma prioridade antes de oferecer qualquer condição.</p></div>
+
+        <div class="objecao-accordion" onclick="toggleObjecao(this)">
+          <div class="objecao-header">
+            <div class="objecao-title"><span class="objecao-tag">Preço</span> "Está caro"</div>
+            <span class="objecao-arrow">›</span>
+          </div>
+          <div class="objecao-body">
+            <div class="aqúi-steps">
+              <div class="aqúi-step">Acolher</div>
+              <div class="aqúi-step">Qualificar</div>
+              <div class="aqúi-step">Unificar</div>
+              <div class="aqúi-step">Incentivar</div>
+            </div>
+            <div class="script-box" style="margin:0">
+              <div class="script-body">
+                <p>"Eu entendo. É normal olhar para o valor antes de tomar uma decisão."</p>
+                <p style="margin-top:.75rem">"Ficou pesado pelo valor total, pela parcela ou porque você ainda está comparando com outras opções?"</p>
+                <p style="margin-top:.75rem">"O que precisamos comparar não é só preço, mas o quanto esse projeto aumenta sua chance de realmente manter e ter resultado."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="objecao-accordion" onclick="toggleObjecao(this)">
+          <div class="objecao-header">
+            <div class="objecao-title"><span class="objecao-tag">Decisão</span> "Vou pensar"</div>
+            <span class="objecao-arrow">›</span>
+          </div>
+          <div class="objecao-body">
+            <div class="script-box" style="margin:0">
+              <div class="script-body">
+                <p>"Claro, faz sentido querer pensar com calma. Mas para eu te ajudar melhor: o que exatamente você precisa pensar?"</p>
+                <p style="margin-top:.75rem; color: var(--texto2); font-size:13px;">↳ É sobre valor? Tempo? Segurança de conseguir manter? Precisa conversar com alguém?</p>
+                <p style="margin-top:.75rem">"Se o que vimos aqui fez sentido para você, minha sugestão é já deixar seu início organizado hoje."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="objecao-accordion" onclick="toggleObjecao(this)">
+          <div class="objecao-header">
+            <div class="objecao-title"><span class="objecao-tag">Aprovação</span> "Preciso falar com alguém"</div>
+            <span class="objecao-arrow">›</span>
+          </div>
+          <div class="objecao-body">
+            <div class="script-box" style="margin:0">
+              <div class="script-body">
+                <p>"Entendo. É importante alinhar isso em casa."</p>
+                <p style="margin-top:.75rem">"Você precisa falar mais pela questão financeira ou para explicar o projeto e o motivo da sua decisão?"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="objecao-accordion" onclick="toggleObjecao(this)">
+          <div class="objecao-header">
+            <div class="objecao-title"><span class="objecao-tag">Tempo</span> "Não tenho tempo"</div>
+            <span class="objecao-arrow">›</span>
+          </div>
+          <div class="objecao-body">
+            <div class="script-box" style="margin:0">
+              <div class="script-body">
+                <p>"Eu entendo. Rotina corrida é uma das maiores dificuldades mesmo."</p>
+                <p style="margin-top:.75rem">"Hoje, olhando sua semana, quais dias e horários seriam minimamente possíveis para você?"</p>
+                <p style="margin-top:.75rem">"Justamente por isso você precisa de um plano possível, não de uma promessa perfeita. O mais importante agora é sair do zero e criar regularidade."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="objecao-accordion" onclick="toggleObjecao(this)">
+          <div class="objecao-header">
+            <div class="objecao-title"><span class="objecao-tag">Comparação</span> "Vou ver outra academia"</div>
+            <span class="objecao-arrow">›</span>
+          </div>
+          <div class="objecao-body">
+            <div class="script-box" style="margin:0">
+              <div class="script-body">
+                <p>"Claro, é justo comparar antes de decidir."</p>
+                <p style="margin-top:.75rem">"O que você quer comparar exatamente: preço, estrutura, acompanhamento ou confiança no resultado?"</p>
+                <p style="margin-top:.75rem">"Se for só preço, você pode encontrar opções diferentes. Mas pelo que me contou, o que você precisa agora é direção, acompanhamento e segurança."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-conteudo -->
+
+    <!-- ══════════════════════════════════════════
+         TAB 2: SCRIPT
+    ══════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-script">
+
+      <div class="section-label">Artefato 02</div>
+      <div class="section-title">Script do Atendimento Presencial</div>
+      <div class="prose"><p>Script completo da jornada — da chegada ao fechamento. Use os campos em <span style="color:var(--laranja-claro)">[colchetes]</span> com as informações reais do cliente. Adapte o tom, nunca o processo.</p></div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 1 — Acolhimento (Visita espontânea)</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr1')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr1">
+          <p>"Oi, tudo bem? Seja bem-vindo(a). Eu sou <span class="script-placeholder">[seu nome]</span> — como é seu nome?"</p>
+          <p style="margin-top:.75rem">"Muito prazer, <span class="script-placeholder">[repete o nome]</span>! Já tinha vindo aqui ou conversado com alguém da nossa equipe antes?"</p>
+          <p style="margin-top:.75rem">"Que legal! Parabéns pela decisão de se cuidar — isso muda o jogo. Vou te ajudar a tomar a 2ª melhor decisão da sua vida! A 1ª foi escolher um lugar com metodologia e acompanhamento de verdade."</p>
+          <p style="margin-top:.75rem">"Antes de te passar qualquer valor ou sair te mostrando tudo, deixa eu entender rapidinho seu momento para te orientar da forma certa."</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 1b — Acolhimento (Lead agendado)</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr1b')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr1b">
+          <p>"Oi, <span class="script-placeholder">[NOME]</span>, tudo bem? Que bom que você veio. Eu sou <span class="script-placeholder">[CONSULTORA]</span>, falei com você pelo WhatsApp/telefone."</p>
+          <p style="margin-top:.75rem">"Logo vou te mostrar nossa estrutura e como nossa metodologia vai te ajudar a alcançar <span class="script-placeholder">[objetivos já qualificados]</span> que você me falou."</p>
+          <p style="margin-top:.75rem">"Promessa é dívida e eu te devo um café! Vamos bater um papo rápido — quero confirmar alguns pontos sobre seus objetivos e vamos escolher juntos o melhor projeto pra você."</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 2 — Qualificação com boletim</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr2')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr2">
+          <p>"<span class="script-placeholder">[Se agendado]</span> Você havia me dito que <span class="script-placeholder">[contexto do WhatsApp]</span>... Me conta um pouco mais sobre isso — o que aconteceu que fez você interromper?"</p>
+          <p style="margin-top:.75rem">→ Ouça, confirme e faça <strong>1 a 3 perguntas complementares</strong> ligadas à resposta, mostrando interesse genuíno.</p>
+          <p style="margin-top:.75rem">"De 0 a 5, como você avalia sua disposição hoje? E seu sono? Você sente muitas dores no corpo?"</p>
+          <p style="margin-top:.75rem"><em style="color:var(--texto2); font-size:13px">→ Registre no boletim: origem, objetivo, dor, score e observações relevantes.</em></p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 3 — Tour estratégico</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr3')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr3">
+          <p>"Pelo que você me contou, seu desafio é <span class="script-placeholder">[dificuldade]</span>. Então deixa eu te mostrar como a gente organiza o início do aluno para ele não ficar perdido."</p>
+          <p style="margin-top:.75rem">"Como você comentou sobre <span class="script-placeholder">[dor/restrição]</span>, esse acompanhamento inicial é importante para adaptar o treino e evitar que você faça algo sem direção."</p>
+          <p style="margin-top:.75rem">"Aqui a entrega não é só acesso ao equipamento. Existe estrutura para orientar, acompanhar e ajudar você a evoluir com mais clareza."</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 4 — Validação dos diferenciais</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr4')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr4">
+          <p>"Agora me diz uma coisa — agora que você entendeu um pouco melhor nossa metodologia e o cuidado que temos com cada aluno, faz sentido quando te falei que não somos como as academias convencionais?"</p>
+          <p style="margin-top:.75rem">"De tudo que falamos até aqui, o que fez mais sentido e que você acredita que pode te ajudar nessa nova jornada?"</p>
+          <p style="margin-top:.75rem"><em style="color:var(--texto2); font-size:13px">→ Escute o cliente. Faça uma pergunta por vez. Não apresse.</em></p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 5 — Ancoragem de preço x valor</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr5')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr5">
+          <p>"<span class="script-placeholder">[NOME]</span>, pelo que a gente conversou, você não está procurando só uma academia para usar aparelho. Você está buscando um caminho para conseguir <span class="script-placeholder">[OBJETIVO]</span>, sem repetir o problema de <span class="script-placeholder">[DIFICULDADE]</span>."</p>
+          <p style="margin-top:.75rem">"Considerando acompanhamento, método, estrutura, direcionamento e esse cuidado inicial — isso facilmente vale, hoje, algo em torno de <strong>R$250 por mês</strong>."</p>
+          <p style="margin-top:.75rem"><em style="color:var(--texto2); font-size:13px">→ Pausa. Deixe o valor ancorar. Depois apresente o projeto.</em></p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📍 Etapa 6 — Proposta e fechamento</span>
+          <button class="script-copy-btn" onclick="copyScript(this, 'scr6')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr6">
+          <p>"Vamos sentar aqui rapidinho para eu organizar o melhor caminho para você com base no que conversamos?"</p>
+          <p style="margin-top:.75rem">"Seu objetivo é <span class="script-placeholder">[OBJETIVO]</span>. O que mais tem te atrapalhado é <span class="script-placeholder">[DIFICULDADE]</span>. O melhor caminho é começar com um projeto que te dê mais direção e acompanhamento."</p>
+          <p style="margin-top:.75rem"><strong>Fechamento:</strong><br>
+          "Faz sentido começar por esse projeto? Vamos deixar sua matrícula ativa hoje? Qual melhor dia para já fazer seu início?"</p>
+        </div>
+      </div>
+
+    </div><!-- /tab-script -->
+
+    <!-- ══════════════════════════════════════════
+         TAB 3: QUIZ
+    ══════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-quiz">
+
+      <div class="section-label">Artefato 03 · Validação de Aprendizado</div>
+      <div class="section-title">Quiz — Atendimento Presencial Consultivo</div>
+      <div class="prose" style="margin-bottom:1.5rem"><p>8 questões. Mínimo 70% (6 acertos) para aprovação. O resultado fica registrado no seu perfil.</p></div>
+
+      <div class="quiz-wrapper">
+        <div class="quiz-top">
+          <div class="quiz-top-title">Quiz · Cap. 09</div>
+          <div class="quiz-top-meta" id="quizMeta">Questão 1 de 8</div>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressBar" style="width:12.5%"></div>
+        </div>
+
+        <div class="quiz-body" id="quizBody">
+          <div class="quiz-q-num" id="quizQNum">Questão 1 de 8</div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+
+        <div class="quiz-resultado" id="quizResultado">
+          <div class="resultado-score" id="resultadoScore"></div>
+          <div class="resultado-msg" id="resultadoMsg"></div>
+          <div class="resultado-sub" id="resultadoSub"></div>
+          <div style="display:flex; gap:10px; justify-content:center; margin-top:1.5rem">
+            <button class="btn-outline" onclick="reiniciarQuiz()">Refazer quiz</button>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <div class="quiz-score">Acertos: <strong id="quizAcertos">0</strong> / <span id="quizTotal">0</span></div>
+          <div style="display:flex; gap:8px">
+            <button class="btn-primary" id="btnProximo" onclick="proximaQuestao()" disabled>Próxima →</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-quiz -->
+
+    <!-- ══════════════════════════════════════════
+         TAB 4: REVISÃO RÁPIDA
+    ══════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-revisao">
+
+      <div class="section-label">Artefato 04 · Formato Bolso</div>
+      <div class="section-title">Cartão de Revisão Rápida</div>
+      <div class="prose"><p>Leia esses pontos nos 5 minutos antes de qualquer atendimento presencial. Internalize — não memorize.</p></div>
+
+      <div class="revisao-card">
+        <div class="revisao-title">⚡ Cap. 09 — Atendimento Presencial Consultivo</div>
+
+        <div class="revisao-item">
+          <div class="revisao-check">1</div>
+          <div><strong>Não comece pelo preço.</strong> A visita é para construir valor — o preço é consequência, não abertura.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">2</div>
+          <div><strong>Qualifique antes de mostrar.</strong> Sem boletim preenchido, o tour é genérico e a proposta perde força.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">3</div>
+          <div><strong>Tour conectado ao objetivo.</strong> Use o que o cliente contou. Cada ambiente tem que fazer sentido para a dor dele.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">4</div>
+          <div><strong>Valide antes de ancorar.</strong> Faça o cliente concordar que somos diferentes. Só então fale em valor percebido.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">5</div>
+          <div><strong>Objeção é diagnóstico.</strong> Acolha, qualifique a causa real, retome a prioridade. Desconto é último recurso.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">6</div>
+          <div><strong>Nenhum atendimento termina sem próximo passo.</strong> Vendeu → data de início. Não vendeu → follow-up agendado.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <div class="section-label">Checklist do atendimento</div>
+        <div class="checklist-row" id="checklistRow">
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Acolheu</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Qualificou</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Classificou</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Fez tour</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Validou</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Ancorou</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Propôs</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Tratou objeção</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Registrou</span>
+        </div>
+        <div style="font-size:13px; color:var(--texto3); margin-top:0.5rem" id="checkStatus">0 de 9 etapas confirmadas</div>
+      </div>
+
+    </div><!-- /tab-revisao -->
+
+    <!-- ══════════════════════════════════════════
+         TAB 5: GUIA DO GESTOR
+    ══════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-gestor">
+
+      <div class="section-label">Artefato 05 · Para gestores e líderes</div>
+      <div class="section-title">Guia do Gestor — Cap. 09</div>
+      <div class="prose"><p>O que observar em campo, como cobrar a aplicação e quais indicadores do QG.90 se movem quando esse conteúdo é aplicado com consistência.</p></div>
+
+      <div class="gestor-grid">
+        <div class="gestor-card">
+          <div class="gestor-card-title">🔍 O que observar em campo</div>
+          <div class="gestor-item">Consultora inicia com acolhimento antes de qualquer dado de preço?</div>
+          <div class="gestor-item">Boletim de qualificação está sendo preenchido em todo atendimento presencial?</div>
+          <div class="gestor-item">O tour está conectado ao objetivo/dor do lead ou é genérico?</div>
+          <div class="gestor-item">A ancoragem de valor acontece antes de mostrar tabela?</div>
+          <div class="gestor-item">Objeções estão sendo acolhidas ou rebatidas automaticamente com desconto?</div>
+        </div>
+        <div class="gestor-card">
+          <div class="gestor-card-title">📣 Como cobrar a aplicação</div>
+          <div class="gestor-item">Simulação semanal: consultora atende gestor como lead. Gestor dá feedback estruturado por etapa.</div>
+          <div class="gestor-item">Revisão de boletins: verificar se os campos de dor, objetivo e score estão preenchidos.</div>
+          <div class="gestor-item">Escuta de gravações (se houver) com foco na sequência da jornada.</div>
+          <div class="gestor-item">Registro de objeções: qual causa real foi identificada? O que foi feito?</div>
+        </div>
+        <div class="gestor-card">
+          <div class="gestor-card-title">📋 Pauta da reunião pós-aula</div>
+          <div class="gestor-item">Definir ancoragem padrão do time (valor âncora acordado)</div>
+          <div class="gestor-item">Padronizar nomenclatura: "projeto" ou "programa" — escolher um</div>
+          <div class="gestor-item">Listar renovações: vencimentos do mês e não-renovados do mês anterior</div>
+          <div class="gestor-item">Cada consultora traz dúvida específica de atendimento real</div>
+        </div>
+        <div class="gestor-card">
+          <div class="gestor-card-title">📊 Indicadores ligados (QG.90)</div>
+          <div class="gestor-item">Taxa de conversão de visita → matrícula</div>
+          <div class="gestor-item">Ticket médio dos fechamentos (reflexo da ancoragem)</div>
+          <div class="gestor-item">% matrículas anuais vs mensais</div>
+          <div class="gestor-item">Taxa de comparecimento de leads agendados</div>
+          <div style="margin-top:.75rem; padding-top:.75rem; border-top:1px solid var(--borda)">
+            <div style="font-size:11px; color:var(--texto3); margin-bottom:6px">Acessar no sistema:</div>
+            <a class="indicador-link" href="#">→ Relatório de Fechamento</a>
+            <a class="indicador-link" href="#">→ Painel QG.90</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1.5rem">
+        <strong>Quando esse conteúdo está sendo aplicado bem:</strong> o ticket médio sobe, a taxa de conversão de visita presencial aumenta e as objeções por preço diminuem — porque o valor foi construído antes da proposta.
+      </div>
+
+    </div><!-- /tab-gestor -->
+
+  </main>
+</div>
+
+<script>
+// ── QUIZ DATA ──
+const questoes = [
+  {
+    q: "Qual é o principal erro no atendimento presencial convencional de academias?",
+    opts: ["Não ter um consultor treinado para receber o lead","Mostrar a estrutura sem contexto, passar tabela de preço e deixar o cliente comparar","Não oferecer cafezinho para o lead durante a visita","Iniciar o tour antes de apresentar a consultora"],
+    correta: 1,
+    exp: "O erro clássico é: visita genérica + tabela de preço. Quando a visita vira commodity, o cliente compara só pelo valor e a venda esfria."
+  },
+  {
+    q: "Na Jornada Presencial de Valor, qual etapa vem ANTES de mostrar preço ou fazer proposta?",
+    opts: ["Fechamento direto com pergunta de decisão","Apresentação de todos os planos disponíveis","Validação dos diferenciais pelo próprio cliente","Cálculo do desconto disponível para o lead"],
+    correta: 2,
+    exp: "Validar os diferenciais é o passo decisivo antes da proposta. Quando o cliente concorda que a academia é diferente, a referência de valor muda e o preço deixa de ser o centro."
+  },
+  {
+    q: "Uma consultora está acolhendo uma visita espontânea. Qual deve ser sua primeira ação?",
+    opts: ["Perguntar imediatamente qual plano o cliente tem interesse","Pedir para ele esperar enquanto busca a tabela de preços","Apresentar o nome, perguntar o nome do lead e iniciar uma conversa consultiva","Fazer o tour completo para que o cliente conheça tudo antes de decidir"],
+    correta: 2,
+    exp: "A primeira ação é o acolhimento: apresentar-se, repetir o nome do lead, reconhecer a decisão de se cuidar e iniciar uma conversa consultiva antes de qualquer dado de preço ou tour."
+  },
+  {
+    q: "Para que serve o Score de 0 a 5 durante a qualificação?",
+    opts: ["Para calcular o desconto proporcional ao perfil do lead","Para transformar percepção em diagnóstico comercial e construir o argumento de valor","Para decidir se o lead pode ou não treinar na academia","Para preencher o sistema de CRM obrigatoriamente"],
+    correta: 1,
+    exp: "O score de disposição, sono, nutrição, saúde, disciplina, estresse e dores transforma percepção subjetiva em diagnóstico comercial — permitindo conectar o projeto à necessidade real do cliente."
+  },
+  {
+    q: "Qual é a diferença entre o Tour Comum e o Tour Estratégico?",
+    opts: ["O tour estratégico dura mais tempo e mostra mais ambientes","O tour estratégico retoma o objetivo do lead, conecta estrutura à dor e prepara a proposta","O tour estratégico começa pela área VIP da academia","No tour estratégico o preço é apresentado durante a visita aos ambientes"],
+    correta: 1,
+    exp: "Tour estratégico não é passeio. É apresentação com intenção: retoma o objetivo do lead, conecta cada ambiente à dor já mapeada, mostra método e acompanhamento, e prepara a proposta."
+  },
+  {
+    q: "Cenário prático: um lead diz 'Está caro'. Qual é a sequência correta usando o método AQÚI?",
+    opts: ["Oferecer desconto imediato para não perder a venda","Encerrar o atendimento educadamente e aguardar o retorno do lead","Acolher a objeção, qualificar se é preço/parcela/comparação, unificar o critério de comparação e incentivar a decisão","Chamar o gestor para negociar diretamente com o lead"],
+    correta: 2,
+    exp: "AQÚI: Acolher ('Eu entendo') → Qualificar ('Ficou pesado pelo valor total, parcela ou comparação?') → Unificar ('Comparar não é só preço, mas chance de resultado') → Incentivar a decisão."
+  },
+  {
+    q: "Qual afirmação sobre ancoragem de valor está CORRETA?",
+    opts: ["A ancoragem deve ser feita antes de iniciar o tour para o lead já saber o valor","O valor âncora precisa ser definido individualmente por cada consultora na hora","O valor precisa ser percebido ANTES de qualquer conversa de preço — e a ancoragem padrão deve ser definida pelo time","Ancorar significa mostrar todos os planos em ordem do mais caro ao mais barato"],
+    correta: 2,
+    exp: "O valor precisa ser construído antes do preço. A ancoragem padrão é definida pelo time — sem improviso individual — e apresenta o custo como consequência óbvia de acompanhamento, método e estrutura."
+  },
+  {
+    q: "O que deve SEMPRE acontecer ao final de um atendimento presencial, independentemente de ter fechado ou não?",
+    opts: ["A consultora deve oferecer uma experiência gratuita como consolação","O atendimento deve terminar com venda ou com follow-up agendado — nunca sem próximo passo","A consultora deve agradecer e aguardar o lead entrar em contato quando quiser","O gestor deve assumir o atendimento e tentar fechar pessoalmente"],
+    correta: 1,
+    exp: "Nenhum atendimento presencial termina sem próximo passo. Se vendeu: data de início definida. Se não vendeu: próximo contato agendado, objeção registrada, status do lead atualizado."
+  }
+];
+
+let qAtual = 0;
+let acertos = 0;
+let respondidas = 0;
+let selecionado = null;
+
+function renderQuestao() {
+  const q = questoes[qAtual];
+  document.getElementById('quizQNum').textContent = `Questão ${qAtual + 1} de ${questoes.length}`;
+  document.getElementById('quizMeta').textContent = `Questão ${qAtual + 1} de ${questoes.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizProgressBar').style.width = `${((qAtual + 1) / questoes.length) * 100}%`;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('btnProximo').disabled = true;
+  selecionado = null;
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = o;
+    btn.onclick = () => selecionar(i);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('quizAcertos').textContent = acertos;
+  document.getElementById('quizTotal').textContent = respondidas;
+}
+
+function selecionar(idx) {
+  if (selecionado !== null) return;
+  selecionado = idx;
+  const q = questoes[qAtual];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.correta) {
+    opts[idx].classList.add('correct');
+    acertos++;
+    fb.textContent = '✓ Correto! ' + q.exp;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.correta].classList.add('correct');
+    fb.textContent = '✗ Incorreto. ' + q.exp;
+    fb.className = 'quiz-feedback show err';
+  }
+  respondidas++;
+  document.getElementById('quizAcertos').textContent = acertos;
+  document.getElementById('quizTotal').textContent = respondidas;
+  document.getElementById('btnProximo').disabled = false;
+  updateProgress(respondidas / questoes.length);
+}
+
+function proximaQuestao() {
+  qAtual++;
+  if (qAtual >= questoes.length) {
+    mostrarResultado();
+    return;
+  }
+  renderQuestao();
+}
+
+function mostrarResultado() {
+  // Registrar no Supabase
+  if(window.ucRegistrarQuiz){
+    const resps = questoes.map((q,i)=>({questao:i+1,correta:q.correta,respondida:window._respostas&&window._respostas[i]}));
+    window.ucRegistrarQuiz(acertos, questoes.length, resps);
+  }
+  document.getElementById('quizBody').style.display = 'none';
+  const pct = Math.round((acertos / questoes.length) * 100);
+  const aprovado = pct >= 70;
+  const r = document.getElementById('quizResultado');
+  r.className = 'quiz-resultado show';
+  document.getElementById('resultadoScore').textContent = pct + '%';
+  document.getElementById('resultadoScore').className = 'resultado-score ' + (aprovado ? 'aprovado' : 'reprovado');
+  document.getElementById('resultadoMsg').textContent = aprovado ? '✓ Aprovado! Você domina o conteúdo desta aula.' : '✗ Abaixo do mínimo. Revise o conteúdo e tente novamente.';
+  document.getElementById('resultadoSub').textContent = `${acertos} de ${questoes.length} questões corretas. Mínimo: 70% (6 acertos).`;
+  document.getElementById('btnProximo').disabled = true;
+  updateProgress(1);
+}
+
+function reiniciarQuiz() {
+  qAtual = 0; acertos = 0; respondidas = 0; selecionado = null;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResultado').className = 'quiz-resultado';
+  renderQuestao();
+}
+
+// ── TABS ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const map = {conteudo: 0, script: 1, quiz: 2, revisao: 3, gestor: 4};
+  if (map[id] !== undefined) tabBtns[map[id]].classList.add('active');
+  if (id === 'quiz' && respondidas === 0) renderQuestao();
+}
+
+// ── ACCORDION OBJEÇÕES ──
+function toggleObjecao(el) {
+  el.classList.toggle('open');
+}
+
+// ── COPY SCRIPT ──
+function copyScript(btn, id) {
+  const el = document.getElementById(id);
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copiado!';
+    setTimeout(() => btn.textContent = 'Copiar', 1800);
+  });
+}
+
+// ── CHECKLIST ──
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.ck').textContent = el.classList.contains('checked') ? '✓' : '○';
+  const total = document.querySelectorAll('.check-pill').length;
+  const checked = document.querySelectorAll('.check-pill.checked').length;
+  document.getElementById('checkStatus').textContent = `${checked} de ${total} etapas confirmadas`;
+  updateProgress(checked / total * 0.5);
+}
+
+// ── PROGRESS ──
+function updateProgress(pct) {
+  const p = Math.min(100, Math.round(pct * 100));
+  document.getElementById('progressFill').style.width = p + '%';
+  document.getElementById('progressText').textContent = p + '% concluído';
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// init
+renderQuestao();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universidade Corporativa QG.90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laranja: #F28C0F;
+    --laranja-claro: #FFAB40;
+    --fundo: #0E0E0E;
+    --fundo2: #161616;
+    --fundo3: #1E1E1E;
+    --borda: #2A2A2A;
+    --borda2: #3A3A3A;
+    --texto: #E8E4DC;
+    --texto2: #9A9488;
+    --texto3: #605C55;
+    --verde: #3DBA7A;
+    --vermelho: #E05252;
+    --azul: #4A9EE0;
+    --roxo: #9B6EE0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--fundo); color: var(--texto); font-family: 'Barlow', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: var(--fundo2); border-bottom: 1px solid var(--borda);
+    padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between;
+    height: 60px; position: sticky; top: 0; z-index: 200;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-badge {
+    width: 36px; height: 36px; background: var(--laranja); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; color: #000;
+  }
+  .logo-text { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: var(--texto); }
+  .logo-text span { color: var(--laranja); }
+  .logo-sub { font-size: 11px; color: var(--texto3); letter-spacing: .5px; text-transform: uppercase; margin-top: -2px; }
+
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .header-search {
+    background: var(--fundo3); border: 1px solid var(--borda); border-radius: 8px;
+    padding: 6px 14px; font-size: 13px; color: var(--texto2); display: flex; align-items: center; gap: 8px;
+    cursor: text; width: 200px;
+  }
+  .btn-admin {
+    background: rgba(242,140,15,.1); border: 1px solid rgba(242,140,15,.25);
+    color: var(--laranja); font-size: 12px; font-weight: 600; padding: 6px 14px;
+    border-radius: 6px; cursor: pointer; transition: all .15s; text-decoration: none;
+    font-family: 'Barlow', sans-serif; display: flex; align-items: center; gap: 6px;
+  }
+  .btn-admin:hover { background: rgba(242,140,15,.18); }
+  .user-dot { width: 32px; height: 32px; background: var(--fundo3); border: 1px solid var(--borda); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--texto2); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #111000 0%, #0E0E0E 60%);
+    border-bottom: 1px solid var(--borda);
+    padding: 3rem 2.5rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: 'QG'; position: absolute; right: -20px; top: -30px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 220px;
+    color: rgba(242,140,15,.03); line-height: 1; pointer-events: none;
+  }
+  .hero-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); margin-bottom: 0.75rem; }
+  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 42px; line-height: 1.05; color: #fff; margin-bottom: 0.5rem; }
+  .hero-sub { font-size: 15px; color: var(--texto2); margin-bottom: 2rem; max-width: 520px; }
+  .hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .hero-stat { }
+  .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; color: var(--laranja); line-height: 1; }
+  .hero-stat-label { font-size: 12px; color: var(--texto3); margin-top: 2px; }
+
+  /* PROGRESS GERAL */
+  .progress-geral {
+    background: var(--fundo2); border-bottom: 1px solid var(--borda);
+    padding: 1rem 2.5rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .pg-label { font-size: 12px; color: var(--texto2); white-space: nowrap; }
+  .pg-bar-wrap { flex: 1; min-width: 200px; }
+  .pg-bar { height: 6px; background: var(--borda); border-radius: 3px; overflow: hidden; }
+  .pg-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--laranja), var(--laranja-claro)); transition: width .6s ease; }
+  .pg-pct { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; color: var(--laranja); white-space: nowrap; }
+  .pg-caps { display: flex; gap: 10px; }
+  .pg-cap-pill { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .pg-cap-pill.done { background: rgba(61,186,122,.1); color: var(--verde); border: 1px solid rgba(61,186,122,.2); }
+  .pg-cap-pill.wip { background: rgba(242,140,15,.1); color: var(--laranja); border: 1px solid rgba(242,140,15,.2); }
+  .pg-cap-pill.lock { background: var(--fundo3); color: var(--texto3); border: 1px solid var(--borda); }
+
+  /* MAIN */
+  .main { padding: 2.5rem; max-width: 1100px; margin: 0 auto; }
+
+  /* ALAVANCA */
+  .alavanca-section { margin-bottom: 3rem; }
+  .alavanca-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 1.25rem;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--borda);
+  }
+  .alavanca-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .alavanca-icon.vendas { background: rgba(242,140,15,.12); border: 1px solid rgba(242,140,15,.25); }
+  .alavanca-icon.retencao { background: rgba(61,186,122,.12); border: 1px solid rgba(61,186,122,.25); }
+  .alavanca-icon.estrategia { background: rgba(155,110,224,.12); border: 1px solid rgba(155,110,224,.25); }
+  .alavanca-info { flex: 1; }
+  .alavanca-nome { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: #fff; text-transform: uppercase; letter-spacing: .5px; }
+  .alavanca-desc { font-size: 13px; color: var(--texto3); }
+  .alavanca-badge {
+    font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+  }
+  .alavanca-badge.vendas { background: rgba(242,140,15,.1); color: var(--laranja); border: 1px solid rgba(242,140,15,.2); }
+  .alavanca-badge.retencao { background: rgba(61,186,122,.1); color: var(--verde); border: 1px solid rgba(61,186,122,.2); }
+  .alavanca-badge.estrategia { background: rgba(155,110,224,.1); color: var(--roxo); border: 1px solid rgba(155,110,224,.2); }
+
+  /* GRID DE CAPÍTULOS */
+  .caps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+  .cap-card {
+    background: var(--fundo2); border: 1px solid var(--borda); border-radius: 12px;
+    padding: 1.25rem; text-decoration: none; color: inherit;
+    transition: all .2s; display: flex; flex-direction: column; gap: 10px;
+    position: relative; overflow: hidden;
+  }
+  .cap-card:hover:not(.locked) { border-color: var(--borda2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+  .cap-card.locked { opacity: .5; cursor: not-allowed; }
+  .cap-card.active { border-color: rgba(242,140,15,.3); background: rgba(242,140,15,.03); }
+
+  .cap-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .cap-num {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto3);
+  }
+  .cap-status { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; }
+  .cap-status.done { color: var(--verde); }
+  .cap-status.active { color: var(--laranja); }
+  .cap-status.lock { color: var(--texto3); }
+  .cap-status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .cap-status.done .cap-status-dot { background: var(--verde); }
+  .cap-status.active .cap-status-dot { background: var(--laranja); box-shadow: 0 0 0 2px rgba(242,140,15,.3); }
+  .cap-status.lock .cap-status-dot { background: var(--borda2); }
+
+  .cap-titulo { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; color: #fff; line-height: 1.2; }
+  .cap-desc { font-size: 12px; color: var(--texto3); line-height: 1.5; flex: 1; }
+
+  .cap-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--borda); }
+  .cap-meta { display: flex; gap: 10px; }
+  .cap-meta-item { font-size: 11px; color: var(--texto3); display: flex; align-items: center; gap: 4px; }
+  .cap-progress { display: flex; align-items: center; gap: 6px; }
+  .cap-prog-bar { width: 48px; height: 3px; background: var(--borda); border-radius: 2px; overflow: hidden; }
+  .cap-prog-fill { height: 100%; background: var(--laranja); border-radius: 2px; }
+  .cap-prog-fill.verde { background: var(--verde); }
+  .cap-prog-pct { font-size: 11px; color: var(--texto3); }
+
+  .cap-card .cap-bg-num {
+    position: absolute; right: 12px; bottom: -8px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px;
+    color: rgba(255,255,255,.02); line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .cap-tag-list { display: flex; gap: 5px; flex-wrap: wrap; }
+  .cap-tag { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 3px; background: var(--fundo3); border: 1px solid var(--borda); color: var(--texto3); }
+
+  /* CARD EM BREVE */
+  .cap-card.soon { border-style: dashed; }
+  .cap-card.soon .cap-titulo { color: var(--texto3); }
+
+  /* SEÇÃO DESTAQUES */
+  .destaques { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 2.5rem; }
+  .destaque-card { background: var(--fundo2); border: 1px solid var(--borda); border-radius: 12px; padding: 1.25rem; }
+  .destaque-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--texto3); margin-bottom: 0.5rem; }
+  .destaque-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; color: var(--laranja); line-height: 1; margin-bottom: 2px; }
+  .destaque-desc { font-size: 12px; color: var(--texto2); }
+
+  /* FILTRO */
+  .filtro-bar { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .filtro-btn {
+    font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px;
+    border: 1px solid var(--borda); background: none; color: var(--texto2);
+    cursor: pointer; transition: all .15s; font-family: 'Barlow', sans-serif;
+  }
+  .filtro-btn:hover { border-color: var(--borda2); color: var(--texto); }
+  .filtro-btn.active { background: rgba(242,140,15,.12); border-color: rgba(242,140,15,.3); color: var(--laranja); }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--borda2); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .main { padding: 1.5rem; }
+    .hero { padding: 2rem 1.5rem; }
+    .hero-title { font-size: 30px; }
+    .destaques { grid-template-columns: 1fr 1fr; }
+    .caps-grid { grid-template-columns: 1fr; }
+    .header { padding: 0 1.25rem; }
+    .header-search { display: none; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<script>
+const _sb=supabase.createClient("https://xpvedihpejivnkssryhc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwdmVkaWhwZWppdm5rc3NyeWhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MzM2OTEsImV4cCI6MjA5NTMwOTY5MX0.23eRl7PSoak-YGS91N8lBLIRC0MqHRh5Su1r1Zr6CC4");
+(async()=>{
+  const {data:{session}}=await _sb.auth.getSession();
+  if(!session){window.location.href="UC-Auth.html";return;}
+  const {data:u}=await _sb.from("usuarios").select("id,nome,academia_id,perfil").eq("auth_id",session.user.id).single();
+  if(!u){window.location.href="UC-Auth.html";return;}
+  window._ucUser=u;
+  // Mostrar nome
+  const el=document.getElementById("uc-user-nome");
+  if(el)el.textContent=u.nome;
+  // Mostrar botão gestor só para gestor/admin
+  if(u.perfil==="gestor"){
+    const bg=document.getElementById("btn-gestor");
+    if(bg)bg.style.display="flex";
+  }
+  if(u.perfil==="admin_qg"){
+    const ba=document.getElementById("btn-admin-master");
+    if(ba)ba.style.display="flex";
+  }
+  // Carregar progresso do usuário
+  await carregarProgressoSupa(u.id);
+})();
+
+async function carregarProgressoSupa(userId){
+  const {data}=await _sb.from("progresso").select("capitulo_id,pct_conclusao,quiz_aprovado,quiz_melhor_nota,capitulos(codigo)").eq("usuario_id",userId);
+  if(!data)return;
+  // Mapa codigo -> progresso
+  const mapa={};
+  data.forEach(p=>{if(p.capitulos)mapa[p.capitulos.codigo]=p;});
+  // Atualizar barras de progresso no dashboard
+  const mapeamento={
+    "com-09":"prog-cap09","ret-01":"prog-ret01","ret-02":"prog-ret02",
+    "ret-03":"prog-ret03","ret-04":"prog-ret04","vend-02":"prog-vend02"
+  };
+  let total=0,count=0;
+  Object.entries(mapeamento).forEach(([cod,elId])=>{
+    const prog=mapa[cod];
+    const pct=prog?.pct_conclusao||0;
+    const el=document.getElementById(elId);
+    if(el){
+      el.textContent=pct+"%";
+      const bar=el.previousElementSibling?.querySelector(".cap-prog-fill");
+      if(bar){bar.style.width=pct+"%";if(pct===100)bar.classList.add("verde");}
+    }
+    total+=pct;count++;
+  });
+  const avg=count>0?Math.round(total/count):0;
+  document.getElementById("pgFill").style.width=avg+"%";
+  document.getElementById("pgPct").textContent=avg+"%";
+}
+window.ucLogout=async function(){await _sb.auth.signOut();window.location.href="UC-Auth.html";};
+</script>
+
+<!-- HEADER -->
+<header class="header">
+  <a class="logo" href="#">
+    <div class="logo-badge">QG</div>
+    <div>
+      <div class="logo-text">Universidade <span>QG.90</span></div>
+      <div class="logo-sub">GeFit · Plataforma de Treinamento</div>
+    </div>
+  </a>
+  <div class="header-right">
+    <div class="header-search">🔍 <span style="color:var(--texto3)">Buscar aulas...</span></div>
+    
+<a id="btn-gestor" href="UC-Gestor.html" style="display:none;align-items:center;gap:6px;background:rgba(74,158,224,.1);border:1px solid rgba(74,158,224,.25);color:#4A9EE0;font-size:12px;font-weight:600;padding:6px 14px;border-radius:6px;text-decoration:none;">📊 Painel Gestor</a>
+<a id="btn-admin-master" href="UC-Admin-Master.html" style="display:none;align-items:center;gap:6px;background:rgba(224,82,82,.1);border:1px solid rgba(224,82,82,.25);color:#E05252;font-size:12px;font-weight:600;padding:6px 14px;border-radius:6px;text-decoration:none;">⚙ Admin</a>
+<a class="btn-admin" href="UC-Admin-Gerador.html">⚡ Admin</a>
+    <span id="uc-user-nome" style="font-size:13px;color:var(--texto2)"></span><div class="user-dot" style="cursor:pointer" onclick="ucLogout()" title="Sair">→</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Universidade Corporativa · GeFit / QG.90</div>
+  <div class="hero-title">Treinamento · Validação<br>Ferramentas Operacionais</div>
+  <div class="hero-sub">Da transcrição de aula ao conhecimento aplicado. Trilhas estruturadas para consultoras, treinadores e gestores.</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num" id="statAulas">5</div>
+      <div class="hero-stat-label">Aulas publicadas</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Alavancas ativas</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">40+</div>
+      <div class="hero-stat-label">Questões de validação</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">30+</div>
+      <div class="hero-stat-label">Scripts prontos</div>
+    </div>
+  </div>
+</div>
+
+<!-- BARRA DE PROGRESSO GERAL -->
+<div class="progress-geral">
+  <div class="pg-label">Seu progresso geral</div>
+  <div class="pg-bar-wrap">
+    <div class="pg-bar"><div class="pg-fill" id="pgFill" style="width:0%"></div></div>
+  </div>
+  <div class="pg-pct" id="pgPct">0%</div>
+  <div class="pg-caps">
+    <span class="pg-cap-pill done">✓ Concluídas</span>
+    <span class="pg-cap-pill wip">● Em andamento</span>
+    <span class="pg-cap-pill lock">🔒 Em breve</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- DESTAQUES -->
+  <div class="destaques">
+    <div class="destaque-card">
+      <div class="destaque-label">Aula em destaque</div>
+      <div class="destaque-num">Cap. 09</div>
+      <div class="destaque-desc">Atendimento Presencial Consultivo — Da chegada à matrícula. Referência canônica da UC.</div>
+    </div>
+    <div class="destaque-card">
+      <div class="destaque-label">Novo conteúdo</div>
+      <div class="destaque-num" style="color:var(--verde)">Cap. 04</div>
+      <div class="destaque-desc">Revisão de Treino na Prática — Protocolo completo de 8 passos. Alavanca Retenção.</div>
+    </div>
+    <div class="destaque-card">
+      <div class="destaque-label">Em construção</div>
+      <div class="destaque-num" style="color:var(--roxo)">6 caps</div>
+      <div class="destaque-desc">Alavanca Vendas: Funis, Cadência 10×15, Scripts e Ligação. Em produção.</div>
+    </div>
+  </div>
+
+  <!-- FILTRO -->
+  <div class="filtro-bar">
+    <button class="filtro-btn active" onclick="filtrar('todos', this)">Todas as aulas</button>
+    <button class="filtro-btn" onclick="filtrar('vendas', this)">🟠 Alavanca Vendas</button>
+    <button class="filtro-btn" onclick="filtrar('retencao', this)">🟢 Alavanca Retenção</button>
+    <button class="filtro-btn" onclick="filtrar('estrategia', this)">🟣 Alavanca Estratégia</button>
+  </div>
+
+  <!-- ═══════════════════════════════
+       ALAVANCA COMERCIAL / VENDAS
+  ═══════════════════════════════ -->
+  <div class="alavanca-section" data-alavanca="vendas">
+    <div class="alavanca-header">
+      <div class="alavanca-icon vendas">🟠</div>
+      <div class="alavanca-info">
+        <div class="alavanca-nome">Alavanca Comercial · Vendas</div>
+        <div class="alavanca-desc">Funil de leads, cadência de contatos, qualificação, ancoragem de valor e fechamento</div>
+      </div>
+      <span class="alavanca-badge vendas">1 de 7 publicada</span>
+    </div>
+    <div class="caps-grid">
+
+      <!-- CAP 09 — PUBLICADO (referência) -->
+      <a class="cap-card active" href="UC-Cap09-AtendimentoPresencial.html">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 09 · Alavanca Comercial</div>
+          <div class="cap-status active"><div class="cap-status-dot"></div>Publicada</div>
+        </div>
+        <div class="cap-titulo">Atendimento Presencial Consultivo</div>
+        <div class="cap-desc">Da chegada à matrícula — não venda acesso, conduza uma decisão de valor. Jornada completa de 7 etapas.</div>
+        <div class="cap-tag-list">
+          <span class="cap-tag">Script</span>
+          <span class="cap-tag">Quiz 8q</span>
+          <span class="cap-tag">Objeções</span>
+          <span class="cap-tag">AQÚI</span>
+        </div>
+        <div class="cap-footer">
+          <div class="cap-meta">
+            <div class="cap-meta-item">⏱ 45 min</div>
+            <div class="cap-meta-item">👤 Consultoras</div>
+          </div>
+          <div class="cap-progress">
+            <div class="cap-prog-bar"><div class="cap-prog-fill" style="width:0%"></div></div>
+            <div class="cap-prog-pct" id="prog-cap09">0%</div>
+          </div>
+        </div>
+        <div class="cap-bg-num">09</div>
+      </a>
+
+      <!-- EM BREVE -->
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 01 · Alavanca Vendas</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Mentalidade e Identidade Comercial</div>
+        <div class="cap-desc">O consultor como guia de decisão. Perfis 5% e 95%. Antifrágil. Por que a venda em academia é diferente.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Mentalidade</span><span class="cap-tag">DISC</span><span class="cap-tag">Perfis</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 35 min</div><div class="cap-meta-item">🔒 Em produção</div></div>
+        </div>
+        <div class="cap-bg-num">01</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 02 · Alavanca Vendas</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Fluxo do Lead e Primeiros Contatos</div>
+        <div class="cap-desc">Jornada Instagram → Matrícula. Boas-vindas, áudio de conexão e a Única Coisa em cada etapa.</div>
+        <div class="cap-tag-list"><span class="cap-tag">CRM</span><span class="cap-tag">WhatsApp</span><span class="cap-tag">Funil</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 40 min</div><div class="cap-meta-item">🔒 Em produção</div></div>
+        </div>
+        <div class="cap-bg-num">02</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 03 · Alavanca Vendas</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Qualificação e Ligação Consultiva</div>
+        <div class="cap-desc">Boletim de qualificação, perguntas âncora, estrutura da ligação em 6 etapas e DISC aplicado.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Ligação</span><span class="cap-tag">DISC</span><span class="cap-tag">Boletim</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 40 min</div><div class="cap-meta-item">🔒 Em produção</div></div>
+        </div>
+        <div class="cap-bg-num">03</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 04 · Alavanca Vendas</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Cadência 10×15</div>
+        <div class="cap-desc">10 tentativas em 15 dias. Canais alternados, psicologia da decisão, tabela dia a dia completa.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Cadência</span><span class="cap-tag">Follow-up</span><span class="cap-tag">CRM</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 45 min</div><div class="cap-meta-item">🔒 Em produção</div></div>
+        </div>
+        <div class="cap-bg-num">04</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 05 · Alavanca Vendas</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Ancoragem de Valor e Fechamento</div>
+        <div class="cap-desc">Preço como consequência. Tour estratégico. Tratamento de objeções. Proposta personalizada.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Ancoragem</span><span class="cap-tag">Objeções</span><span class="cap-tag">Fechamento</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 45 min</div><div class="cap-meta-item">🔒 Em produção</div></div>
+        </div>
+        <div class="cap-bg-num">05</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 06 · Alavanca Vendas</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Funis, Renovação e Indicação</div>
+        <div class="cap-desc">Os 6 funis. Renovação do mês vigente. Upgrade anual. Onboarding 30 dias. Pedido estruturado.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Funis</span><span class="cap-tag">Renovação</span><span class="cap-tag">Indicação</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 40 min</div><div class="cap-meta-item">🔒 Em produção</div></div>
+        </div>
+        <div class="cap-bg-num">06</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       ALAVANCA RETENÇÃO
+  ═══════════════════════════════ -->
+  <div class="alavanca-section" data-alavanca="retencao">
+    <div class="alavanca-header">
+      <div class="alavanca-icon retencao">🟢</div>
+      <div class="alavanca-info">
+        <div class="alavanca-nome">Alavanca Técnica · Retenção</div>
+        <div class="alavanca-desc">Ciência da permanência, identidade do treinador, jornada de 12 semanas e revisões estruturadas</div>
+      </div>
+      <span class="alavanca-badge retencao">4 de 4 publicadas</span>
+    </div>
+    <div class="caps-grid">
+
+      <a class="cap-card" href="UC-Cap01-CienciaRetencao.html">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 01 · Alavanca Retenção</div>
+          <div class="cap-status active"><div class="cap-status-dot"></div>Publicada</div>
+        </div>
+        <div class="cap-titulo">A Ciência da Retenção</div>
+        <div class="cap-desc">50% de abandono. Motor da motivação. Dopamina e metas curtas. Autodeterminação. Ciclo da falha vs. fluxo QG.90.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Neurociência</span><span class="cap-tag">Harvard</span><span class="cap-tag">Progresso</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 35 min</div><div class="cap-meta-item">👤 Treinadores</div></div>
+          <div class="cap-progress">
+            <div class="cap-prog-bar"><div class="cap-prog-fill" style="width:0%"></div></div>
+            <div class="cap-prog-pct" id="prog-ret01">0%</div>
+          </div>
+        </div>
+        <div class="cap-bg-num">01</div>
+      </a>
+
+      <a class="cap-card" href="UC-Cap02-IdentidadeTreinador.html">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 02 · Alavanca Retenção</div>
+          <div class="cap-status active"><div class="cap-status-dot"></div>Publicada</div>
+        </div>
+        <div class="cap-titulo">Identidade do Treinador de Resultados</div>
+        <div class="cap-desc">As 3 camadas. Instrutor vs. treinador. 3 comportamentos de micro-resultado. Aliança e rotina no salão.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Identidade</span><span class="cap-tag">Aliança</span><span class="cap-tag">Salão</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 35 min</div><div class="cap-meta-item">👤 Treinadores</div></div>
+          <div class="cap-progress">
+            <div class="cap-prog-bar"><div class="cap-prog-fill" style="width:0%"></div></div>
+            <div class="cap-prog-pct" id="prog-ret02">0%</div>
+          </div>
+        </div>
+        <div class="cap-bg-num">02</div>
+      </a>
+
+      <a class="cap-card" href="UC-Cap03-Jornada12Semanas.html">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 03 · Alavanca Retenção</div>
+          <div class="cap-status active"><div class="cap-status-dot"></div>Publicada</div>
+        </div>
+        <div class="cap-titulo">Jornada de 12 Semanas e Ciclos de 21 Dias</div>
+        <div class="cap-desc">Avaliação → 3 ciclos → reavaliação. 4 programas. Mapeamento de sintomas. Experiência como produto.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Jornada</span><span class="cap-tag">Ciclos</span><span class="cap-tag">Programas</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 40 min</div><div class="cap-meta-item">👤 Treinadores</div></div>
+          <div class="cap-progress">
+            <div class="cap-prog-bar"><div class="cap-prog-fill" style="width:0%"></div></div>
+            <div class="cap-prog-pct" id="prog-ret03">0%</div>
+          </div>
+        </div>
+        <div class="cap-bg-num">03</div>
+      </a>
+
+      <a class="cap-card" href="UC-Cap04-RevisaoDeTreino.html">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 04 · Alavanca Retenção</div>
+          <div class="cap-status active"><div class="cap-status-dot"></div>Publicada</div>
+        </div>
+        <div class="cap-titulo">Revisão de Treino na Prática</div>
+        <div class="cap-desc">Protocolo de 8 passos. Véspera, seleção, teste neuromuscular, 5 pontos de verificação e abertura do próximo ciclo.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Protocolo</span><span class="cap-tag">Teste NM</span><span class="cap-tag">Planner</span></div>
+        <div class="cap-footer">
+          <div class="cap-meta"><div class="cap-meta-item">⏱ 45 min</div><div class="cap-meta-item">👤 Treinadores</div></div>
+          <div class="cap-progress">
+            <div class="cap-prog-bar"><div class="cap-prog-fill" style="width:0%"></div></div>
+            <div class="cap-prog-pct" id="prog-ret04">0%</div>
+          </div>
+        </div>
+        <div class="cap-bg-num">04</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       ALAVANCA ESTRATÉGIA / GESTÃO
+  ═══════════════════════════════ -->
+  <div class="alavanca-section" data-alavanca="estrategia">
+    <div class="alavanca-header">
+      <div class="alavanca-icon estrategia">🟣</div>
+      <div class="alavanca-info">
+        <div class="alavanca-nome">Alavanca de Gestão · Estratégia</div>
+        <div class="alavanca-desc">Indicadores QG.90, liderança comercial, painel do gestor e plano de 90 dias</div>
+      </div>
+      <span class="alavanca-badge estrategia">Em construção</span>
+    </div>
+    <div class="caps-grid">
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 01 · Alavanca Estratégia</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Indicadores QG.90 — O Painel que Comanda</div>
+        <div class="cap-desc">KPIs de conversão, retenção, ticket médio e LTV. Como ler e agir sobre os números da academia.</div>
+        <div class="cap-tag-list"><span class="cap-tag">KPIs</span><span class="cap-tag">Painel</span><span class="cap-tag">Gestão</span></div>
+        <div class="cap-footer"><div class="cap-meta"><div class="cap-meta-item">⏱ 40 min</div><div class="cap-meta-item">🔒 Em produção</div></div></div>
+        <div class="cap-bg-num">01</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 02 · Alavanca Estratégia</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Liderança Comercial — Modo Vendas 21 Dias</div>
+        <div class="cap-desc">Ritual diário do líder, reuniões semanais, cobrança com leveza e cultura de resultado.</div>
+        <div class="cap-tag-list"><span class="cap-tag">Liderança</span><span class="cap-tag">Ritual</span><span class="cap-tag">Cultura</span></div>
+        <div class="cap-footer"><div class="cap-meta"><div class="cap-meta-item">⏱ 35 min</div><div class="cap-meta-item">🔒 Em produção</div></div></div>
+        <div class="cap-bg-num">02</div>
+      </div>
+
+      <div class="cap-card soon locked">
+        <div class="cap-card-top">
+          <div class="cap-num">Cap. 03 · Alavanca Estratégia</div>
+          <div class="cap-status lock"><div class="cap-status-dot"></div>Em breve</div>
+        </div>
+        <div class="cap-titulo">Plano de 90 Dias — Do Diagnóstico à Execução</div>
+        <div class="cap-desc">Como estruturar um plano trimestral para a academia com metas, responsáveis e pontos de revisão.</div>
+        <div class="cap-tag-list"><span class="cap-tag">90 dias</span><span class="cap-tag">Planejamento</span><span class="cap-tag">Metas</span></div>
+        <div class="cap-footer"><div class="cap-meta"><div class="cap-meta-item">⏱ 45 min</div><div class="cap-meta-item">🔒 Em produção</div></div></div>
+        <div class="cap-bg-num">03</div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// Carrega progresso do localStorage
+function loadProgress() {
+  const keys = {
+    'prog-cap09': 'uc-prog-cap09',
+    'prog-ret01': 'uc-prog-ret01',
+    'prog-ret02': 'uc-prog-ret02',
+    'prog-ret03': 'uc-prog-ret03',
+    'prog-ret04': 'uc-prog-ret04'
+  };
+  let total = 0, count = 0;
+  Object.entries(keys).forEach(([elId, storageKey]) => {
+    const val = parseInt(localStorage.getItem(storageKey) || '0');
+    const el = document.getElementById(elId);
+    if (el) {
+      el.textContent = val + '%';
+      const bar = el.previousElementSibling?.querySelector('.cap-prog-fill');
+      if (bar) {
+        bar.style.width = val + '%';
+        if (val === 100) bar.classList.add('verde');
+      }
+    }
+    total += val; count++;
+  });
+  const avg = count > 0 ? Math.round(total / count) : 0;
+  document.getElementById('pgFill').style.width = avg + '%';
+  document.getElementById('pgPct').textContent = avg + '%';
+}
+
+// Filtro por alavanca
+function filtrar(tipo, btn) {
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.alavanca-section').forEach(s => {
+    if (tipo === 'todos') {
+      s.style.display = '';
+    } else {
+      s.style.display = s.dataset.alavanca === tipo ? '' : 'none';
+    }
+  });
+}
+
+loadProgress();
+</script>
+</body>
+</html>

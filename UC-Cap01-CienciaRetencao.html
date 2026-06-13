@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cap. 01 — A Ciência da Retenção | UC QG.90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laranja: #F28C0F;
+    --laranja-claro: #FFAB40;
+    --fundo: #0E0E0E;
+    --fundo2: #161616;
+    --fundo3: #1E1E1E;
+    --borda: #2A2A2A;
+    --borda2: #3A3A3A;
+    --texto: #E8E4DC;
+    --texto2: #9A9488;
+    --texto3: #605C55;
+    --verde: #3DBA7A;
+    --vermelho: #E05252;
+    --azul: #4A9EE0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .uc-header {
+    background: var(--fundo2);
+    border-bottom: 1px solid var(--borda);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .uc-logo { display: flex; align-items: center; gap: 10px; }
+  .uc-logo-badge {
+    width: 32px; height: 32px;
+    background: var(--laranja);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 13px; color: #000; letter-spacing: 0.5px;
+  }
+  .uc-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 15px; letter-spacing: 1px; color: var(--texto);
+  }
+  .uc-logo-text span { color: var(--laranja); }
+
+  .uc-nav { display: flex; gap: 4px; }
+  .uc-nav a {
+    color: var(--texto2); text-decoration: none; font-size: 13px;
+    padding: 5px 12px; border-radius: 5px; transition: all .15s; cursor: pointer;
+  }
+  .uc-nav a:hover { background: var(--fundo3); color: var(--texto); }
+  .uc-nav a.active { background: rgba(242,140,15,.12); color: var(--laranja); }
+
+  .uc-header-right { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--texto2); }
+  .badge-trilha {
+    background: rgba(242,140,15,.12); border: 1px solid rgba(242,140,15,.25);
+    color: var(--laranja); font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 4px; letter-spacing: .5px; text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 56px); }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--fundo2); border-right: 1px solid var(--borda);
+    padding: 1.5rem 0; position: sticky; top: 56px;
+    height: calc(100vh - 56px); overflow-y: auto;
+  }
+  .sidebar-section { padding: 0 1rem; margin-bottom: 1.5rem; }
+  .sidebar-section-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto3);
+    padding: 0 0.5rem; margin-bottom: 0.5rem;
+  }
+  .sidebar-link {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+    border-radius: 6px; color: var(--texto2); text-decoration: none;
+    font-size: 13px; transition: all .15s; cursor: pointer;
+  }
+  .sidebar-link:hover { background: var(--fundo3); color: var(--texto); }
+  .sidebar-link.active { background: rgba(242,140,15,.1); color: var(--laranja); }
+  .sidebar-link .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--borda2); flex-shrink: 0;
+  }
+  .sidebar-link.active .dot { background: var(--laranja); }
+
+  .sidebar-progress {
+    margin: 1rem 1rem 0; padding: 0.875rem 1rem;
+    background: var(--fundo3); border-radius: 8px; border: 1px solid var(--borda);
+  }
+  .sidebar-progress-label { font-size: 11px; color: var(--texto2); margin-bottom: 6px; }
+  .progress-bar { height: 4px; background: var(--borda); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--laranja); border-radius: 2px; width: 0%; transition: width .4s ease; }
+  .progress-text { font-size: 11px; color: var(--laranja); margin-top: 5px; font-weight: 600; }
+
+  /* ── MAIN ── */
+  .main { padding: 2.5rem 3rem 4rem; max-width: 860px; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    font-size: 12px; color: var(--texto3); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb span { color: var(--texto2); }
+  .breadcrumb .sep { color: var(--texto3); }
+
+  /* ── HERO ── */
+  .aula-hero {
+    background: var(--fundo2); border: 1px solid var(--borda);
+    border-radius: 12px; padding: 2rem 2.5rem; margin-bottom: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .aula-hero::before {
+    content: '01';
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+    font-size: 120px; color: rgba(242,140,15,.05); line-height: 1;
+    pointer-events: none; user-select: none;
+  }
+  .aula-tag {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); margin-bottom: 0.75rem;
+  }
+  .aula-titulo {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+    font-size: 36px; line-height: 1.05; color: #fff; margin-bottom: 0.5rem;
+  }
+  .aula-subtitulo { font-size: 14px; color: var(--texto2); margin-bottom: 1.25rem; }
+  .aula-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .aula-meta-item {
+    font-size: 12px; color: var(--texto3); display: flex; align-items: center; gap: 5px;
+  }
+  .aula-meta-item strong { color: var(--texto2); }
+  .etapas-pill-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1.25rem;
+    padding-top: 1.25rem; border-top: 1px solid var(--borda);
+  }
+  .etapa-pill {
+    font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px; border: 1px solid var(--borda2);
+    color: var(--texto2); background: var(--fundo3);
+  }
+  .etapa-pill.destaque {
+    background: rgba(242,140,15,.12); border-color: rgba(242,140,15,.3); color: var(--laranja);
+  }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--borda); margin-bottom: 2rem; }
+  .tab-btn {
+    padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--texto2);
+    background: none; border: none; border-bottom: 2px solid transparent;
+    cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 6px; margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--texto); }
+  .tab-btn.active { color: var(--laranja); border-bottom-color: var(--laranja); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── SEÇÕES ── */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 22px; color: #fff; margin-bottom: 1rem;
+  }
+  .prose { color: var(--texto); line-height: 1.75; margin-bottom: 1.25rem; }
+  .prose p { margin-bottom: 0.875rem; }
+
+  .divider { height: 1px; background: var(--borda); margin: 2rem 0; }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    background: rgba(242,140,15,.07); border-left: 3px solid var(--laranja);
+    border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 1.25rem 0;
+    font-size: 14px; color: var(--texto); line-height: 1.6;
+  }
+  .callout strong { color: var(--laranja); }
+  .callout-erro { background: rgba(224,82,82,.07); border-left-color: var(--vermelho); }
+  .callout-erro strong { color: var(--vermelho); }
+  .callout-verde { background: rgba(61,186,122,.07); border-left-color: var(--verde); }
+  .callout-verde strong { color: var(--verde); }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin: 1.5rem 0;
+  }
+  .stat-card {
+    background: var(--fundo2); border: 1px solid var(--borda);
+    border-radius: 10px; padding: 1.25rem; text-align: center;
+    transition: border-color .15s;
+  }
+  .stat-card:hover { border-color: var(--borda2); }
+  .stat-card.destaque { border-color: rgba(242,140,15,.25); background: rgba(242,140,15,.04); }
+  .stat-numero {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+    font-size: 48px; line-height: 1; color: var(--laranja); margin-bottom: 4px;
+  }
+  .stat-numero.vermelho { color: var(--vermelho); }
+  .stat-numero.verde { color: var(--verde); }
+  .stat-label { font-size: 13px; color: var(--texto2); line-height: 1.4; }
+
+  /* ── CONCEITOS GRID ── */
+  .conceitos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1.5rem 0; }
+  .conceito-card {
+    background: var(--fundo2); border: 1px solid var(--borda);
+    border-radius: 10px; padding: 1.25rem; transition: border-color .15s;
+  }
+  .conceito-card:hover { border-color: var(--borda2); }
+  .conceito-card.destaque { border-color: rgba(242,140,15,.25); background: rgba(242,140,15,.04); }
+  .conceito-numero {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    color: var(--laranja); letter-spacing: 1px; margin-bottom: 0.5rem;
+  }
+  .conceito-nome { font-weight: 600; font-size: 14px; color: #fff; margin-bottom: 0.4rem; }
+  .conceito-desc { font-size: 13px; color: var(--texto2); line-height: 1.55; }
+
+  /* ── JORNADA CÉREBRO ── */
+  .cerebro-timeline {
+    display: flex; flex-direction: column; gap: 0;
+    margin: 1.5rem 0; position: relative;
+  }
+  .cerebro-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 16px; background: var(--fundo2);
+    border: 1px solid var(--borda); border-radius: 0;
+    transition: background .15s;
+  }
+  .cerebro-item:first-child { border-radius: 10px 10px 0 0; }
+  .cerebro-item:last-child { border-radius: 0 0 10px 10px; border-color: rgba(242,140,15,.4); background: rgba(242,140,15,.06); }
+  .cerebro-item + .cerebro-item { border-top: none; }
+  .cerebro-contato {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    color: var(--texto3); letter-spacing: 1px; text-transform: uppercase;
+    min-width: 80px;
+  }
+  .cerebro-seta { color: var(--borda2); font-size: 12px; }
+  .cerebro-estado { font-size: 14px; color: var(--texto); flex: 1; }
+  .cerebro-item:last-child .cerebro-estado { color: var(--laranja); font-weight: 600; }
+  .cerebro-item:last-child .cerebro-contato { color: var(--laranja); }
+
+  /* ── CICLO FALHA ── */
+  .ciclo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--borda); border-radius: 10px; overflow: hidden; margin: 1rem 0; }
+  .ciclo-col { background: var(--fundo2); padding: 1.25rem; }
+  .ciclo-header {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.875rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ciclo-header.bad { color: var(--vermelho); }
+  .ciclo-header.good { color: var(--verde); }
+  .ciclo-item {
+    font-size: 13px; color: var(--texto2); padding: 5px 0;
+    border-bottom: 1px solid var(--borda); display: flex; align-items: flex-start; gap: 8px;
+  }
+  .ciclo-item:last-child { border-bottom: none; }
+  .ciclo-item .icon { font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+  /* ── 3 FATORES ── */
+  .fatores-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 1rem 0; }
+  .fator-card {
+    background: var(--fundo3); border: 1px solid var(--borda);
+    border-radius: 10px; padding: 1.25rem; text-align: center; transition: border-color .15s;
+  }
+  .fator-card:hover { border-color: rgba(242,140,15,.3); }
+  .fator-letra {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+    font-size: 36px; color: var(--laranja); line-height: 1; margin-bottom: 8px;
+  }
+  .fator-nome { font-weight: 600; font-size: 13px; color: #fff; margin-bottom: 4px; }
+  .fator-frase { font-size: 12px; color: var(--texto2); font-style: italic; }
+
+  /* ── REVISAO CARD ── */
+  .revisao-5 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.5rem 0;
+  }
+  .revisao-ponto {
+    background: var(--fundo3); border: 1px solid var(--borda);
+    border-radius: 10px; padding: 1rem;
+  }
+  .revisao-ponto-num {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800;
+    color: rgba(242,140,15,.3); line-height: 1; margin-bottom: 4px;
+  }
+  .revisao-ponto-nome { font-weight: 600; font-size: 13px; color: var(--laranja); margin-bottom: 4px; }
+  .revisao-ponto-desc { font-size: 12px; color: var(--texto2); line-height: 1.5; }
+
+  /* ── SCRIPT BOX ── */
+  .script-box { background: var(--fundo3); border: 1px solid var(--borda2); border-radius: 10px; margin: 1rem 0; overflow: hidden; }
+  .script-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--borda); background: var(--fundo2);
+  }
+  .script-tag { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--laranja); }
+  .script-copy-btn {
+    font-size: 11px; color: var(--texto3); background: none; border: 1px solid var(--borda);
+    border-radius: 4px; padding: 3px 10px; cursor: pointer; transition: all .15s;
+  }
+  .script-copy-btn:hover { border-color: var(--borda2); color: var(--texto2); }
+  .script-body { padding: 1.25rem; font-size: 14px; color: var(--texto); line-height: 1.7; }
+  .script-placeholder { color: var(--laranja-claro); font-style: italic; }
+
+  /* ── QUIZ ── */
+  .quiz-wrapper { background: var(--fundo2); border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+  .quiz-top {
+    padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--borda);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .quiz-top-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: #fff; }
+  .quiz-top-meta { font-size: 12px; color: var(--texto2); }
+  .quiz-progress-bar { height: 3px; background: var(--borda); }
+  .quiz-progress-fill { height: 100%; background: var(--laranja); transition: width .3s ease; }
+  .quiz-body { padding: 2rem 1.5rem; min-height: 280px; }
+  .quiz-q-num { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--laranja); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .quiz-question { font-size: 17px; font-weight: 500; color: #fff; line-height: 1.45; margin-bottom: 1.5rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 0.875rem 1.125rem; background: var(--fundo3); border: 1px solid var(--borda);
+    border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--texto); transition: all .15s; text-align: left;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: rgba(242,140,15,.4); background: rgba(242,140,15,.05); }
+  .quiz-option.correct { background: rgba(61,186,122,.08); border-color: rgba(61,186,122,.4); color: var(--verde); }
+  .quiz-option.wrong { background: rgba(224,82,82,.08); border-color: rgba(224,82,82,.3); color: var(--vermelho); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback { margin-top: 1rem; padding: 0.875rem 1.125rem; border-radius: 8px; font-size: 13px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(61,186,122,.08); border: 1px solid rgba(61,186,122,.3); color: var(--verde); }
+  .quiz-feedback.err { background: rgba(224,82,82,.08); border: 1px solid rgba(224,82,82,.3); color: #FF8585; }
+  .quiz-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--borda); display: flex; align-items: center; justify-content: space-between; }
+  .quiz-score { font-size: 13px; color: var(--texto2); }
+  .quiz-score strong { color: var(--texto); }
+  .btn-primary {
+    background: var(--laranja); color: #000; border: none; padding: 9px 22px;
+    border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: opacity .15s; font-family: 'Barlow', sans-serif; letter-spacing: .3px;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:disabled { opacity: 0.4; cursor: default; }
+  .btn-outline {
+    background: none; color: var(--texto2); border: 1px solid var(--borda2); padding: 9px 22px;
+    border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .15s; font-family: 'Barlow', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--texto3); color: var(--texto); }
+  .quiz-resultado { text-align: center; padding: 3rem 2rem; display: none; }
+  .quiz-resultado.show { display: block; }
+  .resultado-score { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px; line-height: 1; margin-bottom: 0.5rem; }
+  .resultado-score.aprovado { color: var(--verde); }
+  .resultado-score.reprovado { color: var(--vermelho); }
+  .resultado-msg { font-size: 16px; color: var(--texto2); margin-bottom: 0.5rem; }
+  .resultado-sub { font-size: 13px; color: var(--texto3); margin-bottom: 2rem; }
+
+  /* ── CARTÃO DE REVISÃO ── */
+  .revisao-card {
+    background: linear-gradient(135deg, #1A1400 0%, #1E1800 100%);
+    border: 1px solid rgba(242,140,15,.3); border-radius: 12px; padding: 1.5rem; margin: 1rem 0;
+  }
+  .revisao-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); margin-bottom: 1rem;
+  }
+  .revisao-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 8px 0;
+    border-bottom: 1px solid rgba(242,140,15,.1); font-size: 13px; color: var(--texto);
+  }
+  .revisao-item:last-child { border-bottom: none; }
+  .revisao-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(242,140,15,.12); border: 1px solid rgba(242,140,15,.3);
+    color: var(--laranja); font-size: 10px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700;
+  }
+
+  /* ── GUIA GESTOR ── */
+  .gestor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1rem 0; }
+  .gestor-card { background: var(--fundo2); border: 1px solid var(--borda); border-radius: 10px; padding: 1.25rem; }
+  .gestor-card-title {
+    font-weight: 600; color: var(--laranja); margin-bottom: 0.75rem;
+    text-transform: uppercase; font-family: 'Barlow Condensed', sans-serif; letter-spacing: .5px; font-size: 11px;
+  }
+  .gestor-item { font-size: 13px; color: var(--texto2); padding: 4px 0; display: flex; gap: 8px; align-items: flex-start; }
+  .gestor-item::before { content: '→'; color: var(--laranja); flex-shrink: 0; }
+
+  /* ── CHECKLIST ── */
+  .checklist-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 1rem 0; }
+  .check-pill {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px; background: var(--fundo3);
+    border: 1px solid var(--borda); color: var(--texto2); cursor: pointer;
+    transition: all .15s; user-select: none; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .check-pill.checked { background: rgba(61,186,122,.1); border-color: rgba(61,186,122,.3); color: var(--verde); }
+  .check-pill .ck { font-size: 10px; }
+
+  /* ── SCROLL ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--borda2); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 1.5rem 1.25rem 3rem; }
+    .conceitos-grid, .stat-grid, .ciclo-grid, .gestor-grid, .revisao-5 { grid-template-columns: 1fr; }
+    .fatores-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<script>
+window._ucCapCodigo="ret-01";
+const _sb=supabase.createClient("https://xpvedihpejivnkssryhc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwdmVkaWhwZWppdm5rc3NyeWhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MzM2OTEsImV4cCI6MjA5NTMwOTY5MX0.23eRl7PSoak-YGS91N8lBLIRC0MqHRh5Su1r1Zr6CC4");
+(async()=>{
+  const {data:{session}}=await _sb.auth.getSession();
+  if(!session){window.location.href="UC-Auth.html";return;}
+  const {data:u}=await _sb.from("usuarios").select("id,nome,academia_id,perfil").eq("auth_id",session.user.id).single();
+  if(!u){window.location.href="UC-Auth.html";return;}
+  window._ucUser=u;
+  const el=document.getElementById("uc-user-nome");
+  if(el)el.textContent=u.nome;
+  const {data:cap}=await _sb.from("capitulos").select("id").eq("codigo","ret-01").single();
+  if(cap){
+    await _sb.from("progresso").upsert({
+      usuario_id:u.id,capitulo_id:cap.id,academia_id:u.academia_id,
+      leitura_iniciada:true,pct_conclusao:10,atualizado_em:new Date().toISOString()
+    },{onConflict:"usuario_id,capitulo_id",ignoreDuplicates:true});
+    window._ucCapId=cap.id;
+  }
+})();
+
+window.ucRegistrarQuiz=async function(acertos,total,respostas){
+  if(!window._ucUser||!window._ucCapId)return;
+  const u=window._ucUser;
+  const nota=Math.round(acertos/total*100);
+  const aprovado=nota>=70;
+  await _sb.from("quiz_respostas").insert({
+    usuario_id:u.id,capitulo_id:window._ucCapId,academia_id:u.academia_id,
+    nota,acertos,total_questoes:total,aprovado,
+    respostas:JSON.stringify(respostas),feito_em:new Date().toISOString()
+  });
+  const {data:prog}=await _sb.from("progresso").select("quiz_melhor_nota,quiz_tentativas,leitura_concluida").eq("usuario_id",u.id).eq("capitulo_id",window._ucCapId).single();
+  const melhor=Math.max(nota,prog?.quiz_melhor_nota||0);
+  const tent=(prog?.quiz_tentativas||0)+1;
+  const pct=aprovado&&prog?.leitura_concluida?100:aprovado?75:prog?.leitura_concluida?50:25;
+  await _sb.from("progresso").upsert({
+    usuario_id:u.id,capitulo_id:window._ucCapId,academia_id:u.academia_id,
+    quiz_tentativas:tent,quiz_melhor_nota:melhor,quiz_aprovado:aprovado,
+    quiz_ultima_em:new Date().toISOString(),pct_conclusao:pct,atualizado_em:new Date().toISOString()
+  },{onConflict:"usuario_id,capitulo_id"});
+  return{nota,aprovado};
+};
+window.ucLogout=async function(){await _sb.auth.signOut();window.location.href="UC-Auth.html";};
+</script>
+
+<!-- HEADER -->
+<header class="uc-header">
+  <div class="uc-logo">
+    <div class="uc-logo-badge">QG</div>
+    <div class="uc-logo-text">Universidade <span>QG.90</span></div>
+  </div>
+  <nav class="uc-nav">
+    <a href="#" class="active">Conteúdo</a>
+    <a href="#" onclick="switchTab('script'); return false;">Script</a>
+    <a href="#" onclick="switchTab('quiz'); return false;">Quiz</a>
+    <a href="#">Trilha</a>
+  </nav>
+  <div class="uc-header-right">
+    <span class="badge-trilha">Alavanca Retenção</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Capítulo 01</div>
+      <a class="sidebar-link active" onclick="switchTab('conteudo'); scrollTo(0,0)">
+        <span class="dot"></span> Visão geral
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('problema')">
+        <span class="dot"></span> O problema real
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('motor')">
+        <span class="dot"></span> O motor da motivação
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('cerebro')">
+        <span class="dot"></span> O cérebro do lead
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('fatores')">
+        <span class="dot"></span> 3 fatores essenciais
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('ciclos')">
+        <span class="dot"></span> Ciclos de 21 dias
+      </a>
+      <a class="sidebar-link" onclick="switchTab('conteudo'); scrollToSection('fluxo')">
+        <span class="dot"></span> Ciclo da falha vs. QG.90
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Artefatos</div>
+      <a class="sidebar-link" onclick="switchTab('script'); return false;">
+        <span class="dot"></span> Scripts do treinador
+      </a>
+      <a class="sidebar-link" onclick="switchTab('quiz'); return false;">
+        <span class="dot"></span> Quiz de validação
+      </a>
+      <a class="sidebar-link" onclick="switchTab('revisao'); return false;">
+        <span class="dot"></span> Cartão de revisão
+      </a>
+      <a class="sidebar-link" onclick="switchTab('gestor'); return false;">
+        <span class="dot"></span> Guia do gestor
+      </a>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">Seu progresso neste módulo</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0% concluído</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="breadcrumb">
+      Trilha Técnica <span class="sep">›</span>
+      <span>Alavanca Retenção</span> <span class="sep">›</span>
+      Capítulo 01
+    </div>
+
+    <!-- HERO -->
+    <div class="aula-hero">
+      <div class="aula-tag">Capítulo 01 · Alavanca Retenção</div>
+      <div class="aula-titulo">A Ciência<br>da Retenção</div>
+      <div class="aula-subtitulo">Por que alunos permanecem — e o que a neurociência diz sobre o papel do treinador.</div>
+      <div class="aula-meta">
+        <div class="aula-meta-item">📅 <strong>11/06/2026</strong></div>
+        <div class="aula-meta-item">⏱ <strong>Duração estimada:</strong> 35 min</div>
+        <div class="aula-meta-item">👤 <strong>Público:</strong> Treinadores · Gestores</div>
+        <div class="aula-meta-item">🎯 <strong>Nível:</strong> Fundamental</div>
+      </div>
+      <div class="etapas-pill-row">
+        <span class="etapa-pill destaque">O Problema</span>
+        <span class="etapa-pill destaque">Progresso</span>
+        <span class="etapa-pill destaque">Dopamina</span>
+        <span class="etapa-pill destaque">Autodeterminação</span>
+        <span class="etapa-pill destaque">Ciclos 21 Dias</span>
+        <span class="etapa-pill destaque">Fluxo QG.90</span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('conteudo')">📖 Conteúdo</button>
+      <button class="tab-btn" onclick="switchTab('script')">📋 Script</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">✅ Quiz</button>
+      <button class="tab-btn" onclick="switchTab('revisao')">⚡ Revisão Rápida</button>
+      <button class="tab-btn" onclick="switchTab('gestor')">🎯 Guia do Gestor</button>
+    </div>
+
+    <!-- ════════════════════════════════
+         TAB 1: CONTEÚDO
+    ════════════════════════════════ -->
+    <div class="tab-pane active" id="tab-conteudo">
+
+      <div id="problema">
+        <div class="section-label">Contexto</div>
+        <div class="section-title">Por que essa aula existe?</div>
+        <div class="prose">
+          <p>Quase 95% das academias no Brasil não têm nenhum processo estruturado para retenção. Vão no improviso. Esperam o aluno aparecer. Quando ele para de vir, tentam entender o que houve — mas aí já é tarde.</p>
+          <p>Esta aula existe para mudar isso. Não com teoria genérica, mas com ciência aplicada ao salão: o que faz um aluno continuar quando o entusiasmo inicial acaba, e qual é o papel exato do treinador nesse processo.</p>
+        </div>
+
+        <div class="callout callout-erro">
+          <strong>O erro clássico:</strong> tratar retenção como problema de marketing ou preço. O aluno não cancela porque encontrou academia mais barata. Ele cancela porque não encontrou motivo para ficar.
+        </div>
+        <div class="callout callout-verde">
+          <strong>O caminho correto:</strong> construir percepção de progresso, aliança com o treinador e ciclos curtos de resultado visível — os três pilares que a ciência comprova como motores da continuidade.
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-numero vermelho">50%</div>
+            <div class="stat-label">dos alunos abandonam a academia nos primeiros meses</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-numero vermelho">95%</div>
+            <div class="stat-label">das academias no Brasil não têm processo de retenção desenhado</div>
+          </div>
+          <div class="stat-card destaque">
+            <div class="stat-numero">R$30k</div>
+            <div class="stat-label">perda anual estimada em uma academia de 200 alunos com ticket de R$120</div>
+          </div>
+          <div class="stat-card destaque">
+            <div class="stat-numero verde">57%</div>
+            <div class="stat-label">de aumento na retenção registrado em academias que implantaram o método QG.90</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>A verdade sobre o abandono:</strong> o aluno não para de ir porque teve um motivo para sair. Ele para porque não teve um motivo para ficar. O cancelamento formal é só a formalização de uma decisão que já aconteceu semanas antes.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="motor">
+        <div class="section-label">Ciência 01 · Harvard Business School</div>
+        <div class="section-title">O motor da motivação é progresso</div>
+        <div class="prose">
+          <p>Teresa Amabile, pesquisadora de Harvard, analisou mais de 12.000 registros de desenvolvimento humano e chegou a uma conclusão clara: <strong>o maior impulsionador da motivação é perceber progresso em algo significativo.</strong></p>
+          <p>Não precisa ser um resultado grande. O aluno não precisa emagrecer 20kg agora. Ele precisa sentir que avançou esta semana. E essa percepção não acontece sozinha — ela precisa ser construída, nomeada e mostrada pelo treinador.</p>
+        </div>
+
+        <div class="conceitos-grid">
+          <div class="conceito-card destaque">
+            <div class="conceito-numero">O QUE O ALUNO NÃO PRECISA</div>
+            <div class="conceito-nome">Resultado final imediato</div>
+            <div class="conceito-desc">Emagrecer 20kg, correr uma maratona, ter o corpo da capa de revista. Metas longas e abstratas o cérebro não consegue usar como combustível diário.</div>
+          </div>
+          <div class="conceito-card destaque">
+            <div class="conceito-numero">O QUE O ALUNO PRECISA</div>
+            <div class="conceito-nome">Sentir que avançou agora</div>
+            <div class="conceito-desc">Mais uma repetição, mais um quilo de carga, um dia a mais de frequência. Pequeno, concreto, agora. Esse é o combustível que renova a decisão de continuar.</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>A responsabilidade do treinador:</strong> o aluno sozinho não consegue enxergar o que não sabe nomear. Você é quem aponta, quem diz "você evoluiu" e quem transforma o invisível em evidência concreta.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="cerebro">
+        <div class="section-label">Ciência 02 · Neurociência</div>
+        <div class="section-title">O que acontece no cérebro do aluno a cada contato</div>
+        <div class="prose">
+          <p>A dopamina não é liberada quando o aluno alcança a meta. Ela é liberada durante a <strong>expectativa de progresso</strong>. O cérebro recompensa o avanço, não o prêmio.</p>
+          <p>Isso significa que metas longas ("emagrecer 20kg") não geram dopamina no dia a dia — o cérebro interpreta como distante e abstrato. Mas ciclos curtos criam marcos que o cérebro reconhece como sucesso e recompensa com motivação para continuar.</p>
+        </div>
+
+        <div class="cerebro-timeline">
+          <div class="cerebro-item">
+            <div class="cerebro-contato">1º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">Curiosidade — algo novo pode acontecer</div>
+          </div>
+          <div class="cerebro-item">
+            <div class="cerebro-contato">2º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">Análise — começa a processar se vale continuar</div>
+          </div>
+          <div class="cerebro-item">
+            <div class="cerebro-contato">3º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">Comparação — compara com outras opções e expectativas</div>
+          </div>
+          <div class="cerebro-item">
+            <div class="cerebro-contato">4º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">Adiamento — tende a protelar a decisão de continuar</div>
+          </div>
+          <div class="cerebro-item">
+            <div class="cerebro-contato">5º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">Reconhecimento — começa a associar à academia</div>
+          </div>
+          <div class="cerebro-item">
+            <div class="cerebro-contato">7º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">Familiaridade — sente que esse lugar é "seu"</div>
+          </div>
+          <div class="cerebro-item">
+            <div class="cerebro-contato">10º Contato</div>
+            <div class="cerebro-seta">→</div>
+            <div class="cerebro-estado">CONFIANÇA — decide permanecer</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Cada revisão de 21 dias</strong> é um novo marco psicológico. Fragmentar a jornada em ciclos curtos cria checkpoints que o cérebro reconhece como vitória — e renova a motivação para o próximo ciclo. O aluno que passa dos primeiros 21 dias raramente cancela. É biologia.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="fatores">
+        <div class="section-label">Ciência 03 · Deci & Ryan</div>
+        <div class="section-title">Os 3 fatores que sustentam a motivação</div>
+        <div class="prose">
+          <p>A Teoria da Autodeterminação (Self-Determination Theory) comprova que a motivação cresce e se sustenta quando três fatores coexistem. A consultoria técnica QG.90 ativa os três simultaneamente — nenhuma outra interação na academia faz isso.</p>
+        </div>
+
+        <div class="fatores-grid">
+          <div class="fator-card">
+            <div class="fator-letra">A</div>
+            <div class="fator-nome">Autonomia</div>
+            <div class="fator-frase">"Participei da construção do meu plano."</div>
+          </div>
+          <div class="fator-card">
+            <div class="fator-letra">C</div>
+            <div class="fator-nome">Competência</div>
+            <div class="fator-frase">"Estou evoluindo e ficando melhor nisso."</div>
+          </div>
+          <div class="fator-card">
+            <div class="fator-letra">R</div>
+            <div class="fator-nome">Relacionamento</div>
+            <div class="fator-frase">"Alguém se importa com meu progresso."</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Autonomia não é deixar o aluno se virar sozinho.</strong> É você perguntar "como é sua agenda na segunda e quarta?" e construir o plano com ele. Quando ele participa da construção, ele se compromete com o resultado.
+        </div>
+
+        <div class="prose">
+          <p>Pesquisas em fisioterapia e atividade física (PubMed) confirmam que a <strong>"Aliança Terapêutica"</strong> — a força da relação entre o profissional e o cliente — é o maior preditor de sucesso e continuidade no longo prazo. Maior adesão ao plano, maior frequência semanal, menor taxa de abandono, fidelização emocional.</p>
+          <p><strong>O aluno permanece quando acredita que existe alguém acompanhando sua jornada.</strong></p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="ciclos">
+        <div class="section-label">Método QG.90</div>
+        <div class="section-title">O poder dos ciclos de 21 dias</div>
+        <div class="prose">
+          <p>Cada revisão de 21 dias cumpre 5 funções simultâneas. Não é troca de treino. É um evento estruturado entre treinador e aluno que renova o contrato emocional de continuar.</p>
+        </div>
+
+        <div class="revisao-5">
+          <div class="revisao-ponto">
+            <div class="revisao-ponto-num">01</div>
+            <div class="revisao-ponto-nome">Evidência</div>
+            <div class="revisao-ponto-desc">"Estou melhorando." Prova concreta da evolução física e técnica — nomeada pelo treinador.</div>
+          </div>
+          <div class="revisao-ponto">
+            <div class="revisao-ponto-num">02</div>
+            <div class="revisao-ponto-nome">Reconhecimento</div>
+            <div class="revisao-ponto-desc">"Meu esforço foi percebido." Validação do empenho — o aluno sente que alguém viu.</div>
+          </div>
+          <div class="revisao-ponto">
+            <div class="revisao-ponto-num">03</div>
+            <div class="revisao-ponto-nome">Ajuste</div>
+            <div class="revisao-ponto-desc">"Existe um próximo passo." Calibragem da rota — o plano evolui com o aluno.</div>
+          </div>
+          <div class="revisao-ponto">
+            <div class="revisao-ponto-num">04</div>
+            <div class="revisao-ponto-nome">Compromisso</div>
+            <div class="revisao-ponto-desc">"Tenho um encontro marcado." Prestação de contas que gera disciplina e pertencimento.</div>
+          </div>
+          <div class="revisao-ponto" style="grid-column: 1 / -1; background: rgba(242,140,15,.04); border-color: rgba(242,140,15,.2);">
+            <div class="revisao-ponto-num">05</div>
+            <div class="revisao-ponto-nome">Continuidade</div>
+            <div class="revisao-ponto-desc">"Vale a pena continuar." Reforço da decisão de permanecer no plano — a renovação deixa de ser uma venda e vira uma consequência natural.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="fluxo">
+        <div class="section-label">Comparativo</div>
+        <div class="section-title">Ciclo da falha vs. Fluxo QG.90</div>
+
+        <div class="ciclo-grid">
+          <div class="ciclo-col">
+            <div class="ciclo-header bad">✗ Ciclo da Falha Tradicional</div>
+            <div class="ciclo-item"><span class="icon">→</span> Aluno entra</div>
+            <div class="ciclo-item"><span class="icon">→</span> Recebe um treino genérico</div>
+            <div class="ciclo-item"><span class="icon">→</span> Treina sozinho, sem acompanhamento</div>
+            <div class="ciclo-item"><span class="icon">→</span> Sem feedback, sem percepção de progresso</div>
+            <div class="ciclo-item"><span class="icon">→</span> Perde motivação gradualmente</div>
+            <div class="ciclo-item"><span class="icon">→</span> Para de ir antes de cancelar</div>
+            <div class="ciclo-item"><span class="icon">→</span> Cancela</div>
+          </div>
+          <div class="ciclo-col">
+            <div class="ciclo-header good">✓ Fluxo de Retenção QG.90</div>
+            <div class="ciclo-item"><span class="icon">→</span> Aluno entra + consultoria inicial</div>
+            <div class="ciclo-item"><span class="icon">→</span> Planner ativado + foco definido</div>
+            <div class="ciclo-item"><span class="icon">→</span> Meta de 21 dias combinada juntos</div>
+            <div class="ciclo-item"><span class="icon">→</span> Intervenções e micro-resultados semanais</div>
+            <div class="ciclo-item"><span class="icon">→</span> Revisão estruturada no dia 21</div>
+            <div class="ciclo-item"><span class="icon">→</span> Resultado percebido + novo ciclo aberto</div>
+            <div class="ciclo-item"><span class="icon">→</span> Renovação natural</div>
+          </div>
+        </div>
+
+        <div class="callout callout-verde">
+          <strong>O resultado da invisibilidade:</strong> sem feedback, sem acompanhamento e sem percepção de progresso, o cancelamento não é uma escolha — é uma consequência lógica do modelo. A academia que não cria visibilidade para o progresso do aluno está, sem saber, agendando o cancelamento dele.
+        </div>
+      </div>
+
+    </div><!-- /tab-conteudo -->
+
+    <!-- ════════════════════════════════
+         TAB 2: SCRIPT
+    ════════════════════════════════ -->
+    <div class="tab-pane" id="tab-script">
+      <div class="section-label">Artefato 02 · Scripts do Treinador</div>
+      <div class="section-title">Como aplicar a ciência no salão</div>
+      <div class="prose"><p>Os 3 comportamentos que ativam micro-resultados: nomear a conquista, conectar ao foco do ciclo e antecipar a próxima vitória. Cada um dura menos de 30 segundos. Juntos, mudam a decisão de continuar.</p></div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">🎯 Comportamento 01 — Nomear a Conquista</span>
+          <button class="script-copy-btn" onclick="copyScript(this,'scr1')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr1">
+          <p>"<span class="script-placeholder">[NOME]</span>, você percebeu? Você aguentou <span class="script-placeholder">[X]</span> kg a mais do que na semana passada. Isso não é pouca coisa — seu sistema nervoso está recrutando mais fibras. Você está mais forte."</p>
+          <p style="margin-top:.75rem; color:var(--texto2); font-size:13px">→ Seja específico com o dado. "Você melhorou" é vago. "Você fez 15 repetições com 40kg — na semana passada eram 10 com 35kg" é evidência.</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">🎯 Comportamento 02 — Conectar ao Foco do Ciclo</span>
+          <button class="script-copy-btn" onclick="copyScript(this,'scr2')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr2">
+          <p>"Isso aqui está diretamente ligado ao que a gente combinou — <span class="script-placeholder">[FOCO DO CICLO: mobilidade / emagrecimento / imunidade]</span>. Lembra que eu falei que ia acontecer assim? Tá acontecendo."</p>
+          <p style="margin-top:.75rem; color:var(--texto2); font-size:13px">→ Relembre o combinado. O aluno muitas vezes esquece o que foi planejado. Você treinador é a memória do processo.</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">🎯 Comportamento 03 — Antecipar a Próxima Vitória</span>
+          <button class="script-copy-btn" onclick="copyScript(this,'scr3')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr3">
+          <p>"Na revisão da semana que vem a gente vai medir exatamente quanto você evoluiu. Já tenho alguns ajustes preparados para você subir de nível. Você vai gostar."</p>
+          <p style="margin-top:.75rem; color:var(--texto2); font-size:13px">→ A revisão precisa ser antecipada como um evento positivo. O aluno precisa chegar esperando boa notícia, não avaliação.</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">📋 Abertura da Jornada — Convite para o Desafio de 21 Dias</span>
+          <button class="script-copy-btn" onclick="copyScript(this,'scr4')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr4">
+          <p>"Se a gente montar juntos uma agenda — se eu te ajudar nisso e a gente encontrar os dias que você não vai falhar comigo por 21 dias — você topa o desafio?"</p>
+          <p style="margin-top:.75rem">"Não precisa se preocupar com quanto vai emagrecer agora, nem com treinar duas horas por dia. O segredo do resultado aqui é frequência e consistência. Nos próximos 21 dias eu estou junto com você nisso. Se falhar, me avisa — a gente ajusta. O que não pode é sumir sem me falar. Combinado?"</p>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-header">
+          <span class="script-tag">🧠 Para explicar metas curtas ao aluno</span>
+          <button class="script-copy-btn" onclick="copyScript(this,'scr5')">Copiar</button>
+        </div>
+        <div class="script-body" id="scr5">
+          <p>"Sabe quando você pensa 'vou emagrecer 10kg' e o seu cérebro sabe que isso vai demorar meses? Ele não consegue usar isso como motivação hoje. É abstrato demais."</p>
+          <p style="margin-top:.75rem">"O que o seu cérebro consegue usar é isso: treinar segunda, quarta e sexta esta semana. Fazer as 3 séries que a gente combinou. Chegar até o dia 21 sem faltar. Pequeno, claro e agora. Isso é o que gera dopamina de verdade — e é isso que vai fazer você acordar com vontade de vir treinar."</p>
+        </div>
+      </div>
+    </div><!-- /tab-script -->
+
+    <!-- ════════════════════════════════
+         TAB 3: QUIZ
+    ════════════════════════════════ -->
+    <div class="tab-pane" id="tab-quiz">
+      <div class="section-label">Artefato 03 · Validação de Aprendizado</div>
+      <div class="section-title">Quiz — A Ciência da Retenção</div>
+      <div class="prose" style="margin-bottom:1.5rem"><p>8 questões. Mínimo 70% (6 acertos) para aprovação.</p></div>
+
+      <div class="quiz-wrapper">
+        <div class="quiz-top">
+          <div class="quiz-top-title">Quiz · Cap. 01</div>
+          <div class="quiz-top-meta" id="quizMeta">Questão 1 de 8</div>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressBar" style="width:12.5%"></div>
+        </div>
+        <div class="quiz-body" id="quizBody">
+          <div class="quiz-q-num" id="quizQNum">Questão 1 de 8</div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+        <div class="quiz-resultado" id="quizResultado">
+          <div class="resultado-score" id="resultadoScore"></div>
+          <div class="resultado-msg" id="resultadoMsg"></div>
+          <div class="resultado-sub" id="resultadoSub"></div>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:1.5rem">
+            <button class="btn-outline" onclick="reiniciarQuiz()">Refazer quiz</button>
+          </div>
+        </div>
+        <div class="quiz-footer">
+          <div class="quiz-score">Acertos: <strong id="quizAcertos">0</strong> / <span id="quizTotal">0</span></div>
+          <button class="btn-primary" id="btnProximo" onclick="proximaQuestao()" disabled>Próxima →</button>
+        </div>
+      </div>
+    </div><!-- /tab-quiz -->
+
+    <!-- ════════════════════════════════
+         TAB 4: REVISÃO RÁPIDA
+    ════════════════════════════════ -->
+    <div class="tab-pane" id="tab-revisao">
+      <div class="section-label">Artefato 04 · Formato Bolso</div>
+      <div class="section-title">Cartão de Revisão Rápida</div>
+      <div class="prose"><p>Leia antes de entrar no salão. Internalize — não memorize.</p></div>
+
+      <div class="revisao-card">
+        <div class="revisao-title">⚡ Cap. 01 — A Ciência da Retenção</div>
+        <div class="revisao-item">
+          <div class="revisao-check">1</div>
+          <div><strong>O aluno não sai porque teve motivo para sair.</strong> Ele sai porque não teve motivo para ficar. O motivo é seu trabalho criar.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">2</div>
+          <div><strong>Progresso percebido é o motor.</strong> Não o resultado final — o avanço desta semana. Pequeno, concreto, nomeado por você.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">3</div>
+          <div><strong>Dopamina na expectativa, não no prêmio.</strong> Ciclos curtos de 21 dias criam marcos que o cérebro reconhece como vitória e recompensa com motivação.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">4</div>
+          <div><strong>Autonomia + Competência + Relacionamento.</strong> Os três fatores da motivação sustentada. A consultoria ativa os três ao mesmo tempo.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">5</div>
+          <div><strong>O aluno que passa dos 21 dias raramente cancela.</strong> É biologia. Sua missão é chegar lá com ele e construir evidência de que valeu a pena.</div>
+        </div>
+        <div class="revisao-item">
+          <div class="revisao-check">6</div>
+          <div><strong>3 comportamentos no salão:</strong> nomear a conquista · conectar ao foco · antecipar a próxima vitória. Juntos, duram 2 minutos e mudam a decisão de continuar.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <div class="section-label">Checklist do treinador de retenção</div>
+        <div class="checklist-row" id="checklistRow">
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Nomeei conquistas hoje</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Conectei ao foco</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Antecipei vitória</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Sei quem tem revisão essa semana</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Registrei no sistema</span>
+          <span class="check-pill" onclick="toggleCheck(this)"><span class="ck">○</span> Nenhum aluno sumiu sem contato</span>
+        </div>
+        <div style="font-size:13px;color:var(--texto3);margin-top:0.5rem" id="checkStatus">0 de 6 itens confirmados</div>
+      </div>
+    </div><!-- /tab-revisao -->
+
+    <!-- ════════════════════════════════
+         TAB 5: GUIA DO GESTOR
+    ════════════════════════════════ -->
+    <div class="tab-pane" id="tab-gestor">
+      <div class="section-label">Artefato 05 · Para gestores e líderes</div>
+      <div class="section-title">Guia do Gestor — Cap. 01</div>
+      <div class="prose"><p>O que observar em campo, como cobrar a aplicação e quais indicadores do QG.90 se movem quando esse conteúdo é aplicado com consistência.</p></div>
+
+      <div class="gestor-grid">
+        <div class="gestor-card">
+          <div class="gestor-card-title">🔍 O que observar em campo</div>
+          <div class="gestor-item">Treinadores estão nomeando conquistas no salão ou só corrigindo execução?</div>
+          <div class="gestor-item">Alunos novos têm ciclo de 21 dias combinado e data de revisão agendada?</div>
+          <div class="gestor-item">O time está usando linguagem de progresso ("você evoluiu") ou de treino ("mudei seu exercício")?</div>
+          <div class="gestor-item">Existe alguém no salão que os alunos claramente procuram para conversar — ou o time é invisível?</div>
+        </div>
+        <div class="gestor-card">
+          <div class="gestor-card-title">📣 Como cobrar a aplicação</div>
+          <div class="gestor-item">Reunião semanal: cada treinador reporta quantas conquistas nomeou e quem tem revisão chegando.</div>
+          <div class="gestor-item">Observação de campo: 15 min por semana no salão assistindo como o treinador interage com os alunos.</div>
+          <div class="gestor-item">Perguntar ao aluno diretamente: "Você sente que está evoluindo? O seu treinador te fala isso?"</div>
+          <div class="gestor-item">Checklist semanal do treinador: revisões feitas, micro-resultados comunicados, alunos em risco de abandono.</div>
+        </div>
+        <div class="gestor-card">
+          <div class="gestor-card-title">📋 Pauta da reunião pós-aula</div>
+          <div class="gestor-item">Qual treinador vai implantar os 3 comportamentos esta semana?</div>
+          <div class="gestor-item">Quantos alunos completam 21 dias esta semana — e quem vai fazer a revisão?</div>
+          <div class="gestor-item">Quais alunos estão em risco de abandono (frequência caindo)?</div>
+          <div class="gestor-item">Como a equipe vai apresentar os conceitos de ciclo curto para alunos novos?</div>
+        </div>
+        <div class="gestor-card">
+          <div class="gestor-card-title">📊 Indicadores ligados (QG.90)</div>
+          <div class="gestor-item">Taxa de retenção mensal (meta: ≥ 80%)</div>
+          <div class="gestor-item">% alunos com revisão realizada no ciclo</div>
+          <div class="gestor-item">Frequência média semanal por aluno</div>
+          <div class="gestor-item">Taxa de renovação ao final da jornada de 12 semanas</div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1.5rem">
+        <strong>Quando esse conteúdo está sendo aplicado bem:</strong> os treinadores falam sobre progresso, não sobre treino. Os alunos sabem o que conquistaram na semana. As revisões acontecem com frequência. E a taxa de cancelamento cai — porque o motivo para ficar foi construído.
+      </div>
+    </div><!-- /tab-gestor -->
+
+  </main>
+</div>
+
+<script>
+// ── QUIZ DATA ──
+const questoes = [
+  {
+    q: "Segundo a pesquisa de Teresa Amabile (Harvard), qual é o maior impulsionador da motivação humana?",
+    opts: ["Alcançar metas grandes e significativas no longo prazo","Perceber progresso em algo significativo, mesmo que pequeno","Receber recompensas financeiras por esforço consistente","Ter liberdade total para definir a própria rotina de treino"],
+    correta: 1,
+    exp: "A pesquisa com 12.000 registros de desenvolvimento concluiu que o maior impulsionador da motivação é perceber progresso em algo significativo — não o resultado final, mas o avanço desta semana."
+  },
+  {
+    q: "Por que metas longas como 'emagrecer 20kg' não sustentam a motivação diária do aluno?",
+    opts: ["Porque o aluno não acredita que vai conseguir atingi-las","Porque o cérebro as interpreta como distantes, abstratas e sem recompensa imediata","Porque as academias não entregam o suporte necessário para metas grandes","Porque a maioria dos alunos não tem disciplina suficiente"],
+    correta: 1,
+    exp: "O cérebro interpreta metas longas como distantes e abstratas — sem recompensa imediata, a dopamina não é ativada no dia a dia. Ciclos curtos de 21 dias criam marcos que o cérebro reconhece como vitória."
+  },
+  {
+    q: "A Teoria da Autodeterminação (Deci & Ryan) aponta 3 fatores que sustentam a motivação. Qual das alternativas lista os 3 corretamente?",
+    opts: ["Resultado, processo e identidade","Autonomia, competência e relacionamento","Disciplina, consistência e recompensa","Frequência, intensidade e variedade de treino"],
+    correta: 1,
+    exp: "Autonomia ('participei da construção do plano'), Competência ('estou evoluindo') e Relacionamento ('alguém se importa com meu progresso') são os 3 fatores. A consultoria QG.90 ativa os três simultaneamente."
+  },
+  {
+    q: "Quando a dopamina é liberada no processo de aprendizado e progresso?",
+    opts: ["Quando o aluno alcança a meta final após meses de treino","Durante a expectativa de progresso — no caminho, não no prêmio","Apenas quando o aluno recebe elogio de outras pessoas","Quando o treino é especialmente intenso e desafiador"],
+    correta: 1,
+    exp: "A dopamina é liberada durante a expectativa de progresso — o cérebro recompensa o avanço, não o prêmio. Por isso ciclos curtos com marcos claros geram motivação renovada a cada etapa."
+  },
+  {
+    q: "Qual é a principal razão pela qual um aluno cancela a academia, segundo a metodologia QG.90?",
+    opts: ["Encontrou uma academia com preço mais acessível","Passou por uma mudança financeira que impossibilitou a renovação","Não teve um motivo para ficar — ausência de percepção de progresso","Teve uma experiência ruim com algum equipamento ou serviço"],
+    correta: 2,
+    exp: "O aluno não sai porque teve um motivo para sair — ele sai porque não teve um motivo para ficar. A ausência de feedback, acompanhamento e percepção de progresso torna o cancelamento uma consequência lógica."
+  },
+  {
+    q: "Cenário prático: um aluno completou 2 semanas de treino. Qual ação do treinador tem maior impacto na retenção nesse momento?",
+    opts: ["Trocar o treino para algo mais desafiador e manter o aluno motivado","Nomear uma conquista específica ('você aguentou 5kg a mais do que na semana passada')","Perguntar se o aluno está satisfeito com a academia","Apresentar os planos disponíveis para renovação antecipada"],
+    correta: 1,
+    exp: "Nomear a conquista com dado concreto é o comportamento de maior impacto. O aluno sozinho não consegue enxergar o que não sabe nomear. O treinador é quem transforma o invisível em evidência de progresso."
+  },
+  {
+    q: "No fluxo de retenção QG.90, o que diferencia fundamentalmente a experiência do aluno em relação ao ciclo da falha tradicional?",
+    opts: ["Maior variedade de exercícios e equipamentos disponíveis","Consultoria, planner, meta de 21 dias, intervenções e revisão estruturada","Preço mais competitivo e planos mais flexíveis","Instrutores com maior titulação acadêmica"],
+    correta: 1,
+    exp: "O fluxo QG.90 substitui 'recebe treino e treina sozinho' por consultoria + planner + meta combinada + intervenções semanais + revisão de 21 dias. Cada elemento cria percepção de progresso e aliança com o treinador."
+  },
+  {
+    q: "Qual afirmação sobre a 'Aliança Terapêutica' no contexto da atividade física está correta?",
+    opts: ["É um conceito exclusivo da fisioterapia e não se aplica a academias convencionais","Pesquisas confirmam que a força da relação profissional-aluno é o maior preditor de sucesso no longo prazo","Só se aplica a alunos com restrições físicas ou pós-operatório","É menos relevante do que a qualidade do treino prescrito"],
+    correta: 1,
+    exp: "Pesquisas em fisioterapia e atividade física (PubMed) confirmam que a aliança terapêutica — a força do vínculo profissional-aluno — é o maior preditor de aderência, frequência e continuidade no exercício físico."
+  }
+];
+
+let qAtual = 0, acertos = 0, respondidas = 0, selecionado = null;
+
+function renderQuestao() {
+  const q = questoes[qAtual];
+  document.getElementById('quizQNum').textContent = `Questão ${qAtual + 1} de ${questoes.length}`;
+  document.getElementById('quizMeta').textContent = `Questão ${qAtual + 1} de ${questoes.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizProgressBar').style.width = `${((qAtual + 1) / questoes.length) * 100}%`;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('btnProximo').disabled = true;
+  selecionado = null;
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = o;
+    btn.onclick = () => selecionar(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('quizAcertos').textContent = acertos;
+  document.getElementById('quizTotal').textContent = respondidas;
+}
+
+function selecionar(idx) {
+  if (selecionado !== null) return;
+  selecionado = idx;
+  const q = questoes[qAtual];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.correta) {
+    opts[idx].classList.add('correct');
+    acertos++;
+    fb.textContent = '✓ Correto! ' + q.exp;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.correta].classList.add('correct');
+    fb.textContent = '✗ Incorreto. ' + q.exp;
+    fb.className = 'quiz-feedback show err';
+  }
+  respondidas++;
+  document.getElementById('quizAcertos').textContent = acertos;
+  document.getElementById('quizTotal').textContent = respondidas;
+  document.getElementById('btnProximo').disabled = false;
+  updateProgress(respondidas / questoes.length);
+}
+
+function proximaQuestao() {
+  qAtual++;
+  if (qAtual >= questoes.length) { mostrarResultado(); return; }
+  renderQuestao();
+}
+
+function mostrarResultado() {
+  // Registrar no Supabase
+  if(window.ucRegistrarQuiz){
+    const resps = questoes.map((q,i)=>({questao:i+1,correta:q.correta,respondida:window._respostas&&window._respostas[i]}));
+    window.ucRegistrarQuiz(acertos, questoes.length, resps);
+  }
+  document.getElementById('quizBody').style.display = 'none';
+  const pct = Math.round((acertos / questoes.length) * 100);
+  const aprovado = pct >= 70;
+  const r = document.getElementById('quizResultado');
+  r.className = 'quiz-resultado show';
+  document.getElementById('resultadoScore').textContent = pct + '%';
+  document.getElementById('resultadoScore').className = 'resultado-score ' + (aprovado ? 'aprovado' : 'reprovado');
+  document.getElementById('resultadoMsg').textContent = aprovado ? '✓ Aprovado! Você domina os fundamentos científicos da retenção.' : '✗ Abaixo do mínimo. Revise o conteúdo e tente novamente.';
+  document.getElementById('resultadoSub').textContent = `${acertos} de ${questoes.length} questões corretas. Mínimo: 70% (6 acertos).`;
+  document.getElementById('btnProximo').disabled = true;
+  updateProgress(1);
+}
+
+function reiniciarQuiz() {
+  qAtual = 0; acertos = 0; respondidas = 0; selecionado = null;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResultado').className = 'quiz-resultado';
+  renderQuestao();
+}
+
+// ── TABS ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const map = {conteudo:0, script:1, quiz:2, revisao:3, gestor:4};
+  const tabs = document.querySelectorAll('.tab-btn');
+  if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+  if (id === 'quiz' && respondidas === 0) renderQuestao();
+}
+
+// ── COPY ──
+function copyScript(btn, id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copiado!';
+    setTimeout(() => btn.textContent = 'Copiar', 1800);
+  });
+}
+
+// ── CHECKLIST ──
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.ck').textContent = el.classList.contains('checked') ? '✓' : '○';
+  const total = document.querySelectorAll('.check-pill').length;
+  const checked = document.querySelectorAll('.check-pill.checked').length;
+  document.getElementById('checkStatus').textContent = `${checked} de ${total} itens confirmados`;
+  updateProgress(checked / total * 0.5);
+}
+
+// ── PROGRESS ──
+function updateProgress(pct) {
+  const p = Math.min(100, Math.round(pct * 100));
+  document.getElementById('progressFill').style.width = p + '%';
+  document.getElementById('progressText').textContent = p + '% concluído';
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+renderQuestao();
+</script>
+</body>
+</html>

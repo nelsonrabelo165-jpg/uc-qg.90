@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar | UC QG.90</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --laranja:#F28C0F; --fundo:#0E0E0E; --fundo2:#161616; --fundo3:#1E1E1E; --borda:#2A2A2A; --borda2:#3A3A3A; --texto:#E8E4DC; --texto2:#9A9488; --texto3:#605C55; --verde:#3DBA7A; --vermelho:#E05252; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--fundo); color:var(--texto); font-family:'Barlow',sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  body::before { content:''; position:fixed; top:-100px; left:50%; transform:translateX(-50%); width:600px; height:400px; background:radial-gradient(ellipse, rgba(242,140,15,.08) 0%, transparent 70%); pointer-events:none; }
+
+  .box { background:var(--fundo2); border:1px solid var(--borda); border-radius:16px; padding:2.5rem; width:100%; max-width:400px; position:relative; }
+
+  .logo-wrap { text-align:center; margin-bottom:2rem; }
+  .logo-badge { width:56px; height:56px; background:var(--laranja); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:22px; color:#000; margin-bottom:12px; }
+  .logo-title { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:24px; color:#fff; letter-spacing:1px; }
+  .logo-title span { color:var(--laranja); }
+  .logo-sub { font-size:12px; color:var(--texto3); letter-spacing:.5px; text-transform:uppercase; margin-top:4px; }
+
+  .form-label { font-size:12px; color:var(--texto2); display:block; margin-bottom:5px; }
+  .form-input { width:100%; background:var(--fundo3); border:1px solid var(--borda2); border-radius:8px; padding:10px 14px; font-size:14px; color:var(--texto); font-family:'Barlow',sans-serif; outline:none; transition:border-color .15s; margin-bottom:14px; }
+  .form-input:focus { border-color:rgba(242,140,15,.4); }
+  .form-input::placeholder { color:var(--texto3); }
+
+  .btn-entrar { width:100%; background:var(--laranja); color:#000; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Barlow',sans-serif; transition:opacity .15s; margin-top:4px; }
+  .btn-entrar:hover { opacity:.88; }
+  .btn-entrar:disabled { opacity:.4; cursor:not-allowed; }
+
+  .error-box { background:rgba(224,82,82,.08); border:1px solid rgba(224,82,82,.3); border-radius:6px; padding:10px 14px; font-size:13px; color:var(--vermelho); margin-bottom:14px; display:none; }
+  .error-box.show { display:block; }
+
+  .loading { text-align:center; padding:2rem; display:none; }
+  .loading.show { display:block; }
+  .spinner { width:36px; height:36px; border:3px solid var(--borda2); border-top-color:var(--laranja); border-radius:50%; animation:spin .7s linear infinite; margin:0 auto 12px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .esqueci { text-align:center; margin-top:1rem; font-size:12px; color:var(--texto3); }
+  .esqueci a { color:var(--laranja); text-decoration:none; cursor:pointer; }
+  .esqueci a:hover { text-decoration:underline; }
+
+  .reset-form { display:none; }
+  .reset-form.show { display:block; }
+  .main-form.hide { display:none; }
+
+  .success-box { background:rgba(61,186,122,.08); border:1px solid rgba(61,186,122,.3); border-radius:6px; padding:10px 14px; font-size:13px; color:var(--verde); margin-bottom:14px; display:none; }
+  .success-box.show { display:block; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="logo-wrap">
+    <div class="logo-badge">QG</div>
+    <div class="logo-title">Universidade <span>QG.90</span></div>
+    <div class="logo-sub">GeFit · Plataforma de Treinamento</div>
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+  <div class="success-box" id="successBox"></div>
+
+  <!-- FORM LOGIN -->
+  <div id="mainForm">
+    <label class="form-label">E-mail</label>
+    <input class="form-input" type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+    <label class="form-label">Senha</label>
+    <input class="form-input" type="password" id="senha" placeholder="••••••••" onkeydown="if(event.key==='Enter')entrar()">
+    <button class="btn-entrar" id="btnEntrar" onclick="entrar()">Entrar na plataforma</button>
+    <div class="esqueci"><a onclick="mostrarReset()">Esqueci minha senha</a></div>
+  </div>
+
+  <!-- FORM RESET -->
+  <div class="reset-form" id="resetForm">
+    <p style="font-size:13px;color:var(--texto2);margin-bottom:14px">Digite seu e-mail para receber o link de redefinição de senha.</p>
+    <label class="form-label">E-mail</label>
+    <input class="form-input" type="email" id="resetEmail" placeholder="seu@email.com">
+    <button class="btn-entrar" onclick="enviarReset()">Enviar link de redefinição</button>
+    <div class="esqueci" style="margin-top:.75rem"><a onclick="voltarLogin()">← Voltar ao login</a></div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading" id="loadingBox">
+    <div class="spinner"></div>
+    <div style="font-size:13px;color:var(--texto2)">Verificando acesso...</div>
+  </div>
+</div>
+
+<script>
+const SUPA_URL  = 'https://xpvedihpejivnkssryhc.supabase.co';
+const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwdmVkaWhwZWppdm5rc3NyeWhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MzM2OTEsImV4cCI6MjA5NTMwOTY5MX0.23eRl7PSoak-YGS91N8lBLIRC0MqHRh5Su1r1Zr6CC4';
+const _supa = supabase.createClient(SUPA_URL, SUPA_ANON);
+
+function showError(msg) { const el=document.getElementById('errorBox'); el.textContent=msg; el.classList.add('show'); }
+function hideError() { document.getElementById('errorBox').classList.remove('show'); }
+function showSuccess(msg) { const el=document.getElementById('successBox'); el.textContent=msg; el.classList.add('show'); }
+
+function mostrarReset() {
+  document.getElementById('mainForm').style.display='none';
+  document.getElementById('resetForm').classList.add('show');
+  hideError();
+}
+function voltarLogin() {
+  document.getElementById('resetForm').classList.remove('show');
+  document.getElementById('mainForm').style.display='';
+  hideError();
+}
+
+async function enviarReset() {
+  const email = document.getElementById('resetEmail').value.trim();
+  if (!email) { showError('Informe o e-mail.'); return; }
+  const { error } = await _supa.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/UC-Auth.html'
+  });
+  if (error) { showError(error.message); return; }
+  showSuccess('Link enviado! Verifique seu e-mail.');
+}
+
+async function entrar() {
+  hideError();
+  const email = document.getElementById('email').value.trim();
+  const senha = document.getElementById('senha').value;
+  if (!email || !senha) { showError('Preencha e-mail e senha.'); return; }
+
+  document.getElementById('btnEntrar').disabled = true;
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('loadingBox').classList.add('show');
+
+  const { data, error } = await _supa.auth.signInWithPassword({ email, password: senha });
+
+  if (error) {
+    document.getElementById('loadingBox').classList.remove('show');
+    document.getElementById('mainForm').style.display = '';
+    document.getElementById('btnEntrar').disabled = false;
+    showError('E-mail ou senha incorretos.');
+    return;
+  }
+
+  // Buscar perfil do usuário
+  const { data: usuario } = await _supa
+    .from('usuarios')
+    .select('perfil, ativo')
+    .eq('auth_id', data.user.id)
+    .single();
+
+  if (!usuario || !usuario.ativo) {
+    await _supa.auth.signOut();
+    document.getElementById('loadingBox').classList.remove('show');
+    document.getElementById('mainForm').style.display = '';
+    document.getElementById('btnEntrar').disabled = false;
+    showError('Usuário inativo. Fale com o administrador.');
+    return;
+  }
+
+  // Redirecionar por perfil
+  const destinos = {
+    admin_qg:    'UC-Admin-Master.html',
+    gestor:      'UC-Gestor.html',
+    colaborador: 'UC-Dashboard.html'
+  };
+  window.location.href = destinos[usuario.perfil] || 'UC-Dashboard.html';
+}
+
+// Se já está logado, redirecionar direto
+(async () => {
+  const { data: { session } } = await _supa.auth.getSession();
+  if (session) {
+    const { data: usuario } = await _supa
+      .from('usuarios')
+      .select('perfil')
+      .eq('auth_id', session.user.id)
+      .single();
+    if (usuario) {
+      const destinos = { admin_qg:'UC-Admin-Master.html', gestor:'UC-Gestor.html', colaborador:'UC-Dashboard.html' };
+      window.location.href = destinos[usuario.perfil] || 'UC-Dashboard.html';
+    }
+  }
+})();
+</script>
+</body>
+</html>
